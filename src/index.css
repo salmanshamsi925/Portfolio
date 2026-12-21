@@ -11,8 +11,9 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5.5rem;
+    scroll-padding-top: 6rem;
     font-family: var(--font-sans);
+    overflow-x: hidden;
   }
 
   body {
@@ -27,14 +28,36 @@
 }
 
 .bg-tech-grid {
-  background-size: 40px 40px;
+  background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(6, 182, 212, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(6, 182, 212, 0.08) 1px, transparent 1px);
 }
 
 .dark .bg-tech-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+}
+
+@keyframes rimGlowPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    filter: blur(18px);
+  }
+  50% {
+    opacity: 0.95;
+    filter: blur(26px);
+  }
+}
+
+.animate-rim-glow {
+  animation: rimGlowPulse 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rim-glow {
+    animation: none;
+  }
 }

@@ -1,26 +1,15 @@
-import { motion } from 'framer-motion';
-import {
-  ArrowRight,
-  Award,
-  Briefcase,
-  Download,
-  GraduationCap,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-  ShieldCheck,
-  Sparkles,
-  Terminal,
-} from 'lucide-react';
+import { type MouseEvent, useRef, useState } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { ArrowRight, Download, Mail } from 'lucide-react';
 import { HERO_DATA, QUICK_STATS } from '../data/portfolioData';
-import { LinkedInIcon } from './BrandIcons';
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from './BrandIcons';
+import { HeroNeuralCanvas } from './HeroNeuralCanvas';
 
 const containerVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08,
+      staggerChildren: 0.09,
     },
   },
 };
@@ -31,17 +20,52 @@ const itemVariants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.45,
+      duration: 0.5,
       ease: [0.22, 1, 0.36, 1] as const,
     },
   },
 };
 
-const statIcons = [GraduationCap, Award, ShieldCheck, Briefcase];
-
 export function Hero() {
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+
+  // Interactive 3D tilt motion values
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springConfig = { stiffness: 180, damping: 20, mass: 0.6 };
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), springConfig);
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), springConfig);
+
+  // Opposite parallax drift for floating glass badges
+  const topBadgeX = useSpring(useTransform(mouseX, [-0.5, 0.5], [14, -14]), springConfig);
+  const topBadgeY = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), springConfig);
+  const bottomBadgeX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-14, 14]), springConfig);
+  const bottomBadgeY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-10, 10]), springConfig);
+
+  const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
+    const el = cardRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const handleMouseEnter = () => {
+    setIsHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
+  const scrollToProjects = () => {
+    const el = document.getElementById('projects');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -50,249 +74,400 @@ export function Hero() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden border-b border-slate-200/80 pt-12 pb-16 transition-colors duration-300 dark:border-slate-800/70 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24"
+      className="relative -mt-20 overflow-hidden border-b border-slate-200/80 pt-28 pb-16 transition-colors duration-300 dark:border-white/5 dark:bg-[#0B0F19] sm:pt-32 sm:pb-20 lg:min-h-[92vh] lg:pt-36 lg:pb-24"
     >
-      {/* Subtle Background Grid & Atmospheric Glow */}
-      <div aria-hidden="true" className="bg-tech-grid pointer-events-none absolute inset-0 opacity-75" />
+      {/* Subtle Glowing Grid Background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/4 h-80 w-80 -translate-x-1/2 rounded-full bg-[#06B6D4]/15 blur-3xl dark:bg-[#06B6D4]/12"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-16 right-1/6 h-80 w-80 rounded-full bg-[#6366F1]/15 blur-3xl dark:bg-[#6366F1]/12"
+        className="bg-tech-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_90%_80%_at_50%_45%,#000_55%,transparent_100%)]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12"
-        >
-          {/* Left Column: Primary Identity & Recruiter CTAs */}
-          <div className="lg:col-span-7">
-            <motion.div variants={itemVariants} className="mb-5">
-              <span className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 text-xs font-medium text-cyan-800 dark:border-cyan-400/30 dark:bg-cyan-400/10 dark:text-cyan-300 sm:text-sm">
+      {/* Ambient Radial Glows (Electric Cyan & Deep Indigo) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-12 left-0 h-[420px] w-[420px] -translate-x-1/3 rounded-full bg-[#06B6D4]/15 blur-[110px] dark:bg-[#06B6D4]/16"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-24 right-0 h-[480px] w-[480px] translate-x-1/4 rounded-full bg-[#6366F1]/15 blur-[120px] dark:bg-[#6366F1]/18"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-1/2 h-[280px] w-[520px] -translate-x-1/2 rounded-full bg-[#06B6D4]/10 blur-[100px] dark:bg-[#06B6D4]/10"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column: Content & CTAs */}
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="lg:col-span-7"
+          >
+            {/* Status Pill Badge */}
+            <motion.div variants={itemVariants} className="mb-6">
+              <span className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-slate-300/80 bg-white/85 px-4 py-1.5 text-[11px] font-semibold tracking-wider text-slate-700 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 sm:text-xs">
                 <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-500 dark:bg-cyan-400" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.85)]" />
                 </span>
-                <span className="leading-snug">{HERO_DATA.badge}</span>
+                <span className="leading-snug sm:hidden">OPEN TO AI &amp; DEV ROLES</span>
+                <span className="hidden leading-snug sm:inline">{HERO_DATA.badge}</span>
               </span>
             </motion.div>
 
+            {/* Main Headline */}
             <motion.h1
               variants={itemVariants}
-              className="font-[var(--font-display)] text-4xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+              className="font-[var(--font-display)] text-5xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-[4.25rem] lg:leading-[1.05]"
             >
               {HERO_DATA.name}
             </motion.h1>
 
+            {/* Sub-headline (Cyan-to-Indigo Gradient) */}
             <motion.p
               variants={itemVariants}
-              className="mt-3 bg-gradient-to-r from-[#0891B2] to-[#4F46E5] bg-clip-text font-[var(--font-display)] text-lg font-semibold text-transparent dark:from-[#06B6D4] dark:to-[#818CF8] sm:text-xl lg:text-2xl"
+              className="mt-4 bg-gradient-to-r from-[#0891B2] via-[#2563EB] to-[#4F46E5] bg-clip-text font-[var(--font-display)] text-lg font-semibold text-transparent dark:from-[#06B6D4] dark:via-[#38BDF8] dark:to-[#6366F1] sm:text-xl lg:text-[1.35rem]"
             >
               {HERO_DATA.headline}
             </motion.p>
 
+            {/* Bio Paragraph */}
             <motion.p
               variants={itemVariants}
-              className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg"
+              className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/90 sm:text-[1.05rem]"
             >
               {HERO_DATA.subheadline}
             </motion.p>
 
-            {/* Primary & Secondary Action Buttons (Fitts's Law accessible touch targets) */}
+            {/* Action Row */}
             <motion.div
               variants={itemVariants}
-              className="mt-8 flex flex-wrap items-center gap-3.5"
+              className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             >
               <a
                 href="#projects"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollToSection('projects');
+                  scrollToProjects();
                 }}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#06B6D4] to-[#6366F1] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-cyan-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0F19] sm:text-base"
+                className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#06B6D4] via-[#3B82F6] to-[#6366F1] px-6 py-3 text-sm font-semibold text-white shadow-[0_0_24px_rgba(6,182,212,0.42)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(6,182,212,0.65)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-[#0B0F19] sm:w-auto sm:from-[#06B6D4] sm:to-[#0891B2]"
               >
                 <span>Explore Projects</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </a>
 
               <a
                 href={HERO_DATA.resumeUrl}
                 download="Salman_Ahmed_CV.pdf"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-500/50 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 dark:border-slate-700 dark:bg-[#111827] dark:text-slate-100 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300 dark:focus-visible:ring-offset-[#0B0F19] sm:text-base"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/85 px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-500/50 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-100 dark:hover:border-cyan-400/45 dark:hover:bg-white/10 dark:hover:text-cyan-300 sm:w-auto"
               >
                 <Download className="h-4 w-4" />
-                <span>Download Resume</span>
+                <span className="sm:hidden">Download CV</span>
+                <span className="hidden sm:inline">Download Resume</span>
               </a>
 
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection('contact');
-                }}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-100/80 px-5 py-3.5 text-sm font-semibold text-slate-700 transition-all duration-200 hover:border-indigo-500/40 hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-200 dark:hover:border-indigo-400/40 dark:hover:bg-indigo-500/10 dark:hover:text-indigo-300 sm:text-base"
-              >
-                <span>Contact Me</span>
-              </a>
+              {/* Social Glass Icon Buttons */}
+              <div className="flex items-center gap-2.5 pt-1 sm:pt-0">
+                <a
+                  href={HERO_DATA.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Salman Ahmed on LinkedIn"
+                  title="LinkedIn"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 bg-white/85 text-slate-700 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-500/50 hover:text-[#06B6D4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-300"
+                >
+                  <LinkedInIcon className="h-[18px] w-[18px]" />
+                </a>
+
+                <a
+                  href={HERO_DATA.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Salman Ahmed on GitHub"
+                  title="GitHub"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 bg-white/85 text-slate-700 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-500/50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:bg-cyan-400/10 dark:hover:text-white"
+                >
+                  <GitHubIcon className="h-[19px] w-[19px]" />
+                </a>
+
+                <a
+                  href={`mailto:${HERO_DATA.email}`}
+                  aria-label={`Email ${HERO_DATA.email}`}
+                  title="Email"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 bg-white/85 text-slate-700 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-500/50 hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-indigo-400/50 dark:hover:bg-indigo-400/10 dark:hover:text-indigo-300"
+                >
+                  <Mail className="h-[18px] w-[18px]" />
+                </a>
+
+                <a
+                  href={HERO_DATA.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Message Salman Ahmed on WhatsApp"
+                  title="WhatsApp"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-300 bg-white/85 text-slate-700 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-emerald-400/50 dark:hover:bg-emerald-400/10 dark:hover:text-emerald-300"
+                >
+                  <WhatsAppIcon className="h-[19px] w-[19px]" />
+                </a>
+              </div>
             </motion.div>
 
-            {/* Quick Contact Icon Links */}
+            {/* Bottom Quick-Stats Strip */}
             <motion.div
               variants={itemVariants}
-              className="mt-6 flex flex-wrap items-center gap-2.5"
+              className="mt-8 border-t border-slate-200 pt-5 dark:border-white/10 sm:mt-10 sm:pt-6"
             >
-              <a
-                href={HERO_DATA.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Salman Ahmed LinkedIn Profile"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2 text-sm font-medium text-slate-700 transition-all hover:border-cyan-500/40 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-800 dark:bg-[#111827]/90 dark:text-slate-300 dark:hover:border-cyan-400/40 dark:hover:text-cyan-300"
-              >
-                <LinkedInIcon className="h-4 w-4 text-[#06B6D4]" />
-                <span>LinkedIn</span>
-              </a>
-
-              <a
-                href={`mailto:${HERO_DATA.email}`}
-                aria-label={`Email ${HERO_DATA.email}`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2 text-sm font-medium text-slate-700 transition-all hover:border-cyan-500/40 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-800 dark:bg-[#111827]/90 dark:text-slate-300 dark:hover:border-cyan-400/40 dark:hover:text-cyan-300"
-              >
-                <Mail className="h-4 w-4 text-[#6366F1]" />
-                <span className="hidden sm:inline">{HERO_DATA.email}</span>
-                <span className="sm:hidden">Email</span>
-              </a>
-
-              <a
-                href={HERO_DATA.phoneHref}
-                aria-label={`Call ${HERO_DATA.phoneDisplay}`}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-200 bg-white/80 px-3.5 py-2 text-sm font-medium text-slate-700 transition-all hover:border-cyan-500/40 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-800 dark:bg-[#111827]/90 dark:text-slate-300 dark:hover:border-cyan-400/40 dark:hover:text-cyan-300"
-              >
-                <Phone className="h-4 w-4 text-[#06B6D4]" />
-                <span>{HERO_DATA.phoneDisplay}</span>
-              </a>
-
-              <a
-                href={HERO_DATA.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Message on WhatsApp"
-                title="Message on WhatsApp"
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm font-medium text-slate-700 transition-all hover:border-emerald-500/40 hover:text-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-slate-800 dark:bg-[#111827]/90 dark:text-slate-300 dark:hover:border-emerald-400/40 dark:hover:text-emerald-400"
-              >
-                <MessageCircle className="h-4 w-4 text-emerald-500" />
-                <span className="sr-only sm:not-sr-only">WhatsApp</span>
-              </a>
-            </motion.div>
-          </div>
-
-          {/* Right Column: 30-Second Recruiter Brief Card */}
-          <motion.div variants={itemVariants} className="lg:col-span-5">
-            <div className="relative rounded-2xl border border-slate-200/90 bg-white/85 p-6 shadow-xl shadow-slate-900/5 backdrop-blur-xl dark:border-slate-800/90 dark:bg-[#111827]/90 dark:shadow-black/30">
-              <div className="flex items-center justify-between border-b border-slate-200/80 pb-4 dark:border-slate-800">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-[#06B6D4]/20 to-[#6366F1]/20 text-cyan-600 dark:text-cyan-400">
-                    <Sparkles className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <h2 className="font-[var(--font-display)] text-sm font-semibold text-slate-900 dark:text-white">
-                      30-Second Recruiter Brief
-                    </h2>
-                    <p className="font-[var(--font-mono)] text-xs text-slate-500 dark:text-slate-400">
-                      BS Artificial Intelligence · 7th Sem
-                    </p>
-                  </div>
+              {/* Compact 3-column mini strip on mobile */}
+              <div className="grid grid-cols-3 divide-x divide-slate-200 text-center dark:divide-white/10 sm:hidden">
+                <div className="px-1.5">
+                  <p className="font-[var(--font-display)] text-base font-bold text-slate-900 dark:text-white">
+                    3.49
+                  </p>
+                  <p className="mt-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400">
+                    CGPA Honors
+                  </p>
                 </div>
-                <span className="rounded-md border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-1 font-[var(--font-mono)] text-xs font-medium text-indigo-700 dark:border-indigo-400/30 dark:text-indigo-300">
-                  Grad 2027
-                </span>
-              </div>
-
-              <div className="mt-5 space-y-4">
-                <div className="flex items-start gap-3">
-                  <Terminal className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                      AI &amp; Full-Stack Delivery
-                    </p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      Shipping end-to-end platforms with React, TypeScript, Python FastAPI, REST APIs, and applied ML/analytics.
-                    </p>
-                  </div>
+                <div className="px-1.5">
+                  <p className="font-[var(--font-display)] text-base font-bold text-slate-900 dark:text-white">
+                    3rd Place
+                  </p>
+                  <p className="mt-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400">
+                    QUEST Plugin Day
+                  </p>
                 </div>
-
-                <div className="flex items-start gap-3">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#6366F1]" />
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                      Defensive Security Mindset
-                    </p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      Regional Round Qualifier (Blue Team) at Digital Pakistan Cybersecurity Hackathon 2026 with CTF &amp; log analysis practice.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#06B6D4]" />
-                  <div>
-                    <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                      {HERO_DATA.location} · BBS-UTECH
-                    </p>
-                    <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                      Certified intern alumni of ISPR &amp; TCF; Finance Secretary at C-STAR Society.
-                    </p>
-                  </div>
+                <div className="px-1.5">
+                  <p className="font-[var(--font-display)] text-base font-bold text-slate-900 dark:text-white">
+                    Regional
+                  </p>
+                  <p className="mt-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400">
+                    Cyber Hackathon &apos;26
+                  </p>
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-200/80 pt-4 dark:border-slate-800">
-                {['Python', 'FastAPI', 'React', 'TypeScript', 'Blue Team'].map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-md border border-slate-200 bg-slate-100 px-2.5 py-1 font-[var(--font-mono)] text-xs font-medium text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-300"
+              {/* Desktop / Tablet full stats strip (unchanged) */}
+              <div className="hidden grid-cols-3 gap-0 sm:grid">
+                {QUICK_STATS.map((stat, idx) => (
+                  <div
+                    key={stat.label}
+                    className={`${
+                      idx > 0
+                        ? 'border-l border-slate-200 pl-6 dark:border-white/10'
+                        : 'pr-6'
+                    }`}
                   >
-                    {tag}
-                  </span>
+                    <p className="font-[var(--font-display)] text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                      {stat.highlight}
+                    </p>
+                    <p className="mt-0.5 text-[13px] font-medium text-slate-600 dark:text-slate-400">
+                      {stat.label}
+                    </p>
+                  </div>
                 ))}
               </div>
+            </motion.div>
+          </motion.div>
+
+          {/* Right Column: Open Cutout Portrait with Live Neural Network & Orbital Rings */}
+          <motion.div
+            ref={cardRef}
+            onMouseMove={handleMouseMove}
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
+            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="relative flex min-h-[380px] items-end justify-center sm:min-h-[460px] lg:col-span-5 lg:min-h-[500px] lg:justify-end"
+          >
+            {/* z-0: Soft Radial Halo Glow Behind Portrait */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(2,132,199,0.2)_0%,rgba(79,70,229,0.14)_45%,transparent_72%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(6,182,212,0.32)_0%,rgba(99,102,241,0.26)_48%,transparent_74%)] sm:h-[420px] sm:w-[420px] lg:h-[470px] lg:w-[470px]"
+            />
+
+            {/* z-0: Live Moving HTML5 Canvas Neural Network Behind Cutout Body */}
+            <HeroNeuralCanvas containerRef={cardRef} />
+
+            {/* z-0: Layered Concentric Translucent SVG Orbital Rings (Clockwise & Counter-Clockwise) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[46%] left-1/2 z-0 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 sm:h-[420px] sm:w-[420px] lg:h-[460px] lg:w-[460px]"
+            >
+              {/* Outer Ring — Clockwise */}
+              <motion.svg
+                viewBox="0 0 560 560"
+                className="absolute inset-0 h-full w-full"
+                fill="none"
+                animate={{ rotate: 360, opacity: [0.35, 0.72, 0.35] }}
+                transition={{
+                  rotate: { duration: 48, repeat: Infinity, ease: 'linear' },
+                  opacity: { duration: 6.5, repeat: Infinity, ease: 'easeInOut' },
+                }}
+              >
+                <defs>
+                  <linearGradient id="orbit-outer-grad" x1="0" y1="0" x2="560" y2="560">
+                    <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.8" />
+                    <stop offset="50%" stopColor="#3B82F6" stopOpacity="0.3" />
+                    <stop offset="100%" stopColor="#6366F1" stopOpacity="0.8" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="280"
+                  cy="280"
+                  r="262"
+                  className="stroke-sky-600/20 dark:stroke-slate-400/20"
+                  strokeWidth="1"
+                  strokeDasharray="6 10"
+                />
+                <circle
+                  cx="280"
+                  cy="280"
+                  r="262"
+                  stroke="url(#orbit-outer-grad)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeDasharray="190 360 120 360"
+                />
+                <circle cx="280" cy="18" r="4" className="fill-sky-600/60 dark:fill-[#06B6D4]" />
+                <circle cx="280" cy="542" r="3.5" className="fill-indigo-600/60 dark:fill-[#6366F1]" />
+              </motion.svg>
+
+              {/* Middle Ring — Counter-Clockwise */}
+              <motion.svg
+                viewBox="0 0 560 560"
+                className="absolute inset-0 h-full w-full"
+                fill="none"
+                animate={{ rotate: -360, opacity: [0.3, 0.68, 0.3] }}
+                transition={{
+                  rotate: { duration: 34, repeat: Infinity, ease: 'linear' },
+                  opacity: { duration: 5.2, repeat: Infinity, ease: 'easeInOut', delay: 0.8 },
+                }}
+              >
+                <defs>
+                  <linearGradient id="orbit-mid-grad" x1="560" y1="0" x2="0" y2="560">
+                    <stop offset="0%" stopColor="#6366F1" stopOpacity="0.8" />
+                    <stop offset="50%" stopColor="#06B6D4" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#6366F1" stopOpacity="0.65" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="280"
+                  cy="280"
+                  r="214"
+                  className="stroke-indigo-600/20 dark:stroke-indigo-400/20"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="280"
+                  cy="280"
+                  r="214"
+                  stroke="url(#orbit-mid-grad)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeDasharray="140 240 200 260"
+                />
+                <circle cx="66" cy="280" r="3.5" className="fill-indigo-600/55 dark:fill-[#6366F1]" />
+                <circle cx="494" cy="280" r="3" className="fill-sky-600/55 dark:fill-[#06B6D4]" />
+              </motion.svg>
+
+              {/* Inner Ring — Clockwise */}
+              <motion.svg
+                viewBox="0 0 560 560"
+                className="absolute inset-0 h-full w-full"
+                fill="none"
+                animate={{ rotate: 360, opacity: [0.28, 0.62, 0.28] }}
+                transition={{
+                  rotate: { duration: 24, repeat: Infinity, ease: 'linear' },
+                  opacity: { duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1.4 },
+                }}
+              >
+                <defs>
+                  <linearGradient id="orbit-inner-grad" x1="0" y1="560" x2="560" y2="0">
+                    <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.75" />
+                    <stop offset="100%" stopColor="#6366F1" stopOpacity="0.7" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="280"
+                  cy="280"
+                  r="168"
+                  className="stroke-sky-600/20 dark:stroke-cyan-400/20"
+                  strokeWidth="1"
+                  strokeDasharray="3 8"
+                />
+                <circle
+                  cx="280"
+                  cy="280"
+                  r="168"
+                  stroke="url(#orbit-inner-grad)"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeDasharray="100 175 85 190"
+                />
+              </motion.svg>
+            </div>
+
+            {/* z-10: Open Transparent Cutout Portrait (Zero Square Box, Soft Bottom Fade) */}
+            <div
+              style={{ perspective: 1100 }}
+              className="relative z-10 mx-auto w-full max-w-xs sm:max-w-[390px] lg:mx-0 lg:max-w-[440px]"
+            >
+              <motion.div
+                animate={isHovered ? { y: 0 } : { y: [0, -6, 0] }}
+                transition={
+                  isHovered
+                    ? { duration: 0.35, ease: 'easeOut' }
+                    : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
+                }
+                style={{
+                  rotateX,
+                  rotateY,
+                  transformStyle: 'preserve-3d',
+                }}
+                className="relative"
+              >
+                <img
+                  src={HERO_DATA.portraitUrl}
+                  alt="Portrait of Salman Ahmed — AI & Full-Stack Software Developer"
+                  className="relative z-10 mx-auto block h-[380px] w-auto object-contain object-bottom drop-shadow-[0_18px_36px_rgba(6,182,212,0.18)] transition-transform duration-500 ease-out sm:h-[450px] md:h-[520px]"
+                  style={{
+                    transform: isHovered ? 'scale(1.02)' : 'scale(1)',
+                    WebkitMaskImage:
+                      'linear-gradient(to bottom, black 85%, transparent 100%)',
+                    maskImage:
+                      'linear-gradient(to bottom, black 85%, transparent 100%)',
+                  }}
+                />
+
+                {/* Top-Left Floating Glass Badge (Adaptive Light/Dark + Opposite Parallax Drift) */}
+                <motion.div
+                  style={{
+                    x: topBadgeX,
+                    y: topBadgeY,
+                    transform: 'translateZ(36px)',
+                  }}
+                  className="pointer-events-none absolute top-10 left-1 z-20 rounded-xl border border-slate-300/80 bg-white/80 px-3 py-1.5 text-[11px] font-semibold text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:top-14 sm:-left-4 sm:px-4 sm:py-2 sm:text-sm"
+                >
+                  BS AI — BBS-UTECH
+                </motion.div>
+
+                {/* Bottom-Right Floating Glass Badge (Adaptive Light/Dark + Opposite Parallax Drift) */}
+                <motion.div
+                  style={{
+                    x: bottomBadgeX,
+                    y: bottomBadgeY,
+                    transform: 'translateZ(36px)',
+                  }}
+                  className="pointer-events-none absolute right-1 bottom-12 z-20 rounded-xl border border-slate-300/80 bg-white/80 px-3 py-1.5 text-[11px] font-semibold text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:-right-3 sm:bottom-16 sm:px-4 sm:py-2 sm:text-sm"
+                >
+                  Full-Stack &amp; AI
+                </motion.div>
+              </motion.div>
             </div>
           </motion.div>
-        </motion.div>
-
-        {/* Quick Stats Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-12 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {QUICK_STATS.map((stat, idx) => {
-            const Icon = statIcons[idx % statIcons.length];
-            return (
-              <div
-                key={stat.label}
-                className="flex items-center gap-3.5 rounded-xl border border-slate-200/90 bg-white/80 px-4 py-3.5 shadow-sm backdrop-blur-md transition-colors hover:border-cyan-500/40 dark:border-slate-800/90 dark:bg-[#111827]/85 dark:hover:border-cyan-400/40"
-              >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#06B6D4]/15 to-[#6366F1]/15 text-cyan-700 dark:text-cyan-300">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <div className="min-w-0">
-                  <p className="font-[var(--font-display)] text-sm font-bold text-slate-900 dark:text-white">
-                    {stat.highlight}
-                  </p>
-                  <p className="truncate text-xs text-slate-600 dark:text-slate-400">
-                    {stat.label}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

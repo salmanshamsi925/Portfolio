@@ -1,8 +1,6 @@
-import { ArrowUp, Download, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUp, FileText, Mail, Phone } from 'lucide-react';
 import { HERO_DATA, NAV_LINKS } from '../data/portfolioData';
-import { LinkedInIcon } from './BrandIcons';
-
-const CURRENT_YEAR = new Date().getFullYear();
+import { GitHubIcon, LinkedInIcon } from './BrandIcons';
 
 export function Footer() {
   const scrollToSection = (id: string) => {
@@ -13,92 +11,103 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-slate-200/80 bg-white/80 py-10 transition-colors duration-300 dark:border-slate-800/80 dark:bg-[#0B0F19]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-500/30 bg-gradient-to-br from-[#06B6D4]/15 to-[#6366F1]/20 font-[var(--font-display)] text-xs font-bold text-cyan-700 dark:border-cyan-400/30 dark:text-cyan-300">
-                SA
-              </span>
-              <span className="font-[var(--font-display)] text-base font-bold text-slate-900 dark:text-white">
-                {HERO_DATA.name}
-              </span>
-            </div>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              {HERO_DATA.headline}
-            </p>
-            <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-              <MapPin className="h-3.5 w-3.5 text-[#06B6D4]" />
-              <span>{HERO_DATA.location}</span>
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection(link.id);
-                }}
-                className="text-sm font-medium text-slate-600 transition-colors hover:text-cyan-700 dark:text-slate-400 dark:hover:text-cyan-300"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+    <footer className="border-t border-slate-200/80 bg-white/85 py-8 backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-[#0B0F19]/90 lg:py-6">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 text-center sm:px-6 lg:flex-row lg:items-center lg:px-8 lg:text-left">
+        {/* Left: Brand & Copyright (copyright shown under brand on desktop) */}
+        <div>
+          <p className="font-[var(--font-display)] text-sm font-bold text-slate-900 dark:text-white">
+            {HERO_DATA.name} <span className="text-slate-400">|</span> AI &amp; Full-Stack Developer
+          </p>
+          <p className="mt-1 hidden text-xs text-slate-500 dark:text-slate-400 lg:block">
+            &copy; 2026 {HERO_DATA.name} &bull; All Rights Reserved
+          </p>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-slate-200/80 pt-6 dark:border-slate-800/80 sm:flex-row sm:items-center">
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            &copy; {CURRENT_YEAR} {HERO_DATA.name}. Built with React, TypeScript, Tailwind CSS &amp; Framer Motion.
-          </p>
+        {/* Center: Smooth-Scroll Links */}
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-5"
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(link.id);
+              }}
+              className="text-xs font-medium text-slate-600 transition-colors hover:text-cyan-600 dark:text-slate-300/90 dark:hover:text-cyan-300 sm:text-sm"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
 
-          <div className="flex items-center gap-2">
+        {/* Right: Glass Icon Buttons + Scroll-to-Top */}
+        <div className="flex flex-col items-center gap-3 lg:flex-row lg:gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2">
             <a
               href={HERO_DATA.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-cyan-500/40 hover:text-cyan-600 dark:border-slate-800 dark:text-slate-400 dark:hover:text-cyan-300"
+              title="LinkedIn"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300/80 bg-white/80 text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-cyan-600 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300 lg:h-9 lg:w-9 lg:rounded-lg"
             >
               <LinkedInIcon className="h-4 w-4" />
             </a>
             <a
+              href={HERO_DATA.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300/80 bg-white/80 text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-slate-950 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-white lg:h-9 lg:w-9 lg:rounded-lg"
+            >
+              <GitHubIcon className="h-4 w-4" />
+            </a>
+            <a
               href={`mailto:${HERO_DATA.email}`}
               aria-label="Email"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-cyan-500/40 hover:text-cyan-600 dark:border-slate-800 dark:text-slate-400 dark:hover:text-cyan-300"
+              title="Email"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300/80 bg-white/80 text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-cyan-600 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300 lg:h-9 lg:w-9 lg:rounded-lg"
             >
               <Mail className="h-4 w-4" />
             </a>
             <a
               href={HERO_DATA.phoneHref}
               aria-label="Phone"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-cyan-500/40 hover:text-cyan-600 dark:border-slate-800 dark:text-slate-400 dark:hover:text-cyan-300"
+              title="Phone"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300/80 bg-white/80 text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-cyan-600 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300 lg:h-9 lg:w-9 lg:rounded-lg"
             >
               <Phone className="h-4 w-4" />
             </a>
             <a
               href={HERO_DATA.resumeUrl}
               download="Salman_Ahmed_CV.pdf"
-              aria-label="Download Resume"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-cyan-500/40 hover:text-cyan-600 dark:border-slate-800 dark:text-slate-400 dark:hover:text-cyan-300"
+              aria-label="Download CV"
+              title="Download CV"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300/80 bg-white/80 text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-cyan-600 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300 lg:h-9 lg:w-9 lg:rounded-lg"
             >
-              <Download className="h-4 w-4" />
+              <FileText className="h-4 w-4" />
             </a>
-            <button
-              type="button"
-              onClick={() => scrollToSection('about')}
-              aria-label="Back to top"
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 transition-colors hover:border-cyan-500/40 hover:text-cyan-700 dark:border-slate-800 dark:text-slate-300 dark:hover:text-cyan-300"
-            >
-              <ArrowUp className="h-3.5 w-3.5" />
-              <span>Top</span>
-            </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => scrollToSection('about')}
+            aria-label="Scroll back to top"
+            className="group inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300/80 bg-white/80 px-4 text-xs font-semibold text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-cyan-700 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300 lg:px-3"
+          >
+            <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />
+            <span>Top</span>
+          </button>
         </div>
+
+        {/* Bottom centered copyright line on mobile */}
+        <p className="text-xs text-slate-500 dark:text-slate-400 lg:hidden">
+          &copy; 2026 {HERO_DATA.name} &bull; All Rights Reserved
+        </p>
       </div>
     </footer>
   );
