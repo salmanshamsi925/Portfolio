@@ -1,0 +1,339 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 6281 >>
+stream
+BT
+/F2 20 Tf
+0.04 0.06 0.1 rg
+1 0 0 1 50 752 Tm
+(SALMAN AHMED) Tj
+ET
+BT
+/F2 11 Tf
+0.22 0.28 0.72 rg
+1 0 0 1 50 734 Tm
+(AI & Full-Stack Software Developer | BS Artificial Intelligence) Tj
+ET
+BT
+/F1 9 Tf
+0.3 0.35 0.42 rg
+1 0 0 1 50 719 Tm
+(Sindh, Pakistan | salmanshamsi925@gmail.com | +92 311-3599323 | linkedin.com/in/salman-ahmed-shamsi) Tj
+ET
+BT
+/F2 10.5 Tf
+0.02 0.48 0.6 rg
+1 0 0 1 50 697 Tm
+(PROFILE SUMMARY) Tj
+ET
+0.8 0.85 0.9 RG 0.8 w
+50 693 m 562 693 l S
+BT
+/F1 9.5 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 679 Tm
+(Final-year BS Artificial Intelligence student \(CGPA 3.49/4.00\) building scalable AI-powered web) Tj
+ET
+BT
+/F1 9.5 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 666 Tm
+(and SaaS applications with Python, FastAPI, React, and TypeScript, alongside foundational Blue) Tj
+ET
+BT
+/F1 9.5 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 653 Tm
+(Team cybersecurity. Open to AI, Software Development & Cybersecurity Internships / Trainee) Tj
+ET
+BT
+/F1 9.5 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 640 Tm
+(Roles.) Tj
+ET
+BT
+/F2 10.5 Tf
+0.02 0.48 0.6 rg
+1 0 0 1 50 621 Tm
+(TECHNICAL SKILLS) Tj
+ET
+0.8 0.85 0.9 RG 0.8 w
+50 617 m 562 617 l S
+BT
+/F1 9.5 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 603 Tm
+(Programming & Web: Python, JavaScript, TypeScript, HTML5, CSS3) Tj
+ET
+BT
+/F1 9.5 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 590 Tm
+(Frameworks & AI: React, FastAPI, REST APIs, Machine Learning & Deep Learning \(Foundational\),) Tj
+ET
+BT
+/F1 9.5 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 577 Tm
+(Data Analytics) Tj
+ET
+BT
+/F1 9.5 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 564 Tm
+(Cybersecurity \(Foundational\): Kali Linux \(Basic\), Capture The Flag \(CTF\), Blue Team Basics, Log) Tj
+ET
+BT
+/F1 9.5 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 551 Tm
+(Analysis) Tj
+ET
+BT
+/F1 9.5 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 538 Tm
+(Tools & Workflows: Git, GitHub, AI-Assisted Development Workflows) Tj
+ET
+BT
+/F2 10.5 Tf
+0.02 0.48 0.6 rg
+1 0 0 1 50 519 Tm
+(FEATURED PROJECTS) Tj
+ET
+0.8 0.85 0.9 RG 0.8 w
+50 515 m 562 515 l S
+BT
+/F2 10 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 501 Tm
+(EcoVision-AI - Full-Stack Climate Intelligence Platform \(Featured Flagship\)) Tj
+ET
+BT
+/F1 8.8 Tf
+0.3 0.35 0.42 rg
+1 0 0 1 50 488 Tm
+(Tech Stack: React, TypeScript, Three.js, Leaflet, Python FastAPI) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 476 Tm
+(- Visualizes live Open-Meteo weather data across 14 districts in Sindh and Pakistan; features) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 463.5 Tm
+(historical climate trend regression \(1980-2025\), anomaly detection, neural sequence forecasting) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 451 Tm
+(\(2026-2040\), IPCC CMIP6 scenarios, a 2050 Policy Lab Simulator, and an integrated ClimateGPT) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 438.5 Tm
+(chatbot.) Tj
+ET
+BT
+/F2 10 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 422 Tm
+(Multi-Tenant QR Restaurant SaaS \(3rd Position, QUEST Plugin Day Apr 2026\)) Tj
+ET
+BT
+/F1 8.8 Tf
+0.3 0.35 0.42 rg
+1 0 0 1 50 409 Tm
+(Tech Stack: React, JavaScript, HTML5, CSS3, REST APIs) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 397 Tm
+(- Scalable multi-tenant SaaS platform supporting 10+ restaurants with table-based QR ordering) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 384.5 Tm
+(and subscription management. Recognized for commercial viability and system design.) Tj
+ET
+BT
+/F2 10 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 368 Tm
+(Interactive Math Solver & Classroom Projector Tool) Tj
+ET
+BT
+/F1 8.8 Tf
+0.3 0.35 0.42 rg
+1 0 0 1 50 355 Tm
+(Tech Stack: Python, HTML5, CSS3, JavaScript) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 343 Tm
+(- Interactive mathematics problem-solving application with graphing, camera, and digital pen) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 330.5 Tm
+(utilities designed to improve visibility for students seated far from the classroom board.) Tj
+ET
+BT
+/F2 10.5 Tf
+0.02 0.48 0.6 rg
+1 0 0 1 50 312 Tm
+(EXPERIENCE & LEADERSHIP) Tj
+ET
+0.8 0.85 0.9 RG 0.8 w
+50 308 m 562 308 l S
+BT
+/F2 9.8 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 294 Tm
+(Remote Ambassador Intern - The Citizens Foundation \(TCF\) | 6 Weeks, 2026 \(Certified\)) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 281.5 Tm
+(- Led digital outreach and community engagement campaigns supporting TCF educational) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 269 Tm
+(initiatives.) Tj
+ET
+BT
+/F2 9.8 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 254.5 Tm
+(Winter Intern - Inter-Services Public Relations \(ISPR\) | 6 Weeks, 2025 \(Certified\)) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 242 Tm
+(- Completed structured internship focused on institutional communication, teamwork, and) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 229.5 Tm
+(professional operations.) Tj
+ET
+BT
+/F2 9.8 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 215 Tm
+(Finance Secretary - C-STAR Society, BBS-UTECH | University Leadership) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 202.5 Tm
+(- Managed society budgets, event funding, and transparent financial record-keeping for student) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 190 Tm
+(technical activities.) Tj
+ET
+BT
+/F2 10.5 Tf
+0.02 0.48 0.6 rg
+1 0 0 1 50 171.5 Tm
+(EDUCATION, CERTIFICATIONS & ACHIEVEMENTS) Tj
+ET
+0.8 0.85 0.9 RG 0.8 w
+50 167.5 m 562 167.5 l S
+BT
+/F2 9.5 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 153.5 Tm
+(BS Artificial Intelligence \(Expected 2027, 7th Semester\) - BBS-UTECH, Khairpur Mirs | CGPA: 3.49 / 4.00) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 140.5 Tm
+(Certifications: Web Engineering Certificate - Sukkur IBA University, Khairpur Campus \(3 Months\);) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 128 Tm
+(Python Programming Certificate - BBS-UTECH, Khairpur Mirs \(2 Months\); Diploma in Computer /) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 115.5 Tm
+(Information Technology - IBA \(1 Year\).) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 103 Tm
+(Achievements: Regional Round Qualifier \(Blue Team\), Digital Pakistan Cybersecurity Hackathon) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 90.5 Tm
+(2026 - Team BlockCipher-X, Pearl-Continental Hotel, Karachi \(Dec 2026\); 3rd Position, QUEST) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 78 Tm
+(Plugin Day Competition - QUEST Nawabshah \(Apr 2026\).) Tj
+ET
+BT
+/F1 9.2 Tf
+0.07 0.09 0.15 rg
+1 0 0 1 50 65.5 Tm
+(Languages: English \(Professional\), Urdu \(Native\), Sindhi \(Native\), German \(Basic\)) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+6729
+%%EOF
