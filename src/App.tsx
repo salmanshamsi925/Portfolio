@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { MotionConfig } from 'framer-motion';
 import { Contact } from './components/Contact';
 import { EducationAndAwards } from './components/EducationAndAwards';
@@ -104,6 +105,7 @@ export function App() {
         </main>
         <Footer />
         <Toast toast={toast} onClose={() => setToast(null)} />
+        <Analytics />
       </div>
     </MotionConfig>
   );
