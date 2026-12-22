@@ -1,5 +1,12 @@
-import { type MouseEvent, useRef, useState } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { type MouseEvent, useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { ArrowRight, Download, Mail } from 'lucide-react';
 import { HERO_DATA, QUICK_STATS } from '../data/portfolioData';
 import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from './BrandIcons';
@@ -9,43 +16,77 @@ const containerVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.09,
+      staggerChildren: 0.08,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.5,
-      ease: [0.22, 1, 0.36, 1] as const,
+      duration: 0.65,
+      ease: [0.16, 1, 0.3, 1] as const,
     },
   },
 };
 
+function shouldSkipIntro(prefersReducedMotion: boolean | null): boolean {
+  if (prefersReducedMotion) return true;
+  if (typeof window !== 'undefined') {
+    if (window.location.hash && window.location.hash !== '#about') return true;
+    if (window.scrollY > 40) return true;
+  }
+  return false;
+}
+
 export function Hero() {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [isIntroActive, setIsIntroActive] = useState<boolean>(
+    () => !shouldSkipIntro(prefersReducedMotion)
+  );
   const [isHovered, setIsHovered] = useState(false);
+  const portraitWrapRef = useRef<HTMLDivElement>(null);
+
+  // 1.8s cinematic intro sequence — skippable immediately on click, scroll, or wheel
+  useEffect(() => {
+    if (!isIntroActive) return;
+
+    const timer = window.setTimeout(() => {
+      setIsIntroActive(false);
+    }, 1800);
+
+    const skip = () => setIsIntroActive(false);
+    window.addEventListener('wheel', skip, { passive: true, once: true });
+    window.addEventListener('touchmove', skip, { passive: true, once: true });
+    window.addEventListener('hashchange', skip, { once: true });
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('wheel', skip);
+      window.removeEventListener('touchmove', skip);
+      window.removeEventListener('hashchange', skip);
+    };
+  }, [isIntroActive]);
 
   // Interactive 3D tilt motion values
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
   const springConfig = { stiffness: 180, damping: 20, mass: 0.6 };
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), springConfig);
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), springConfig);
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-8, 8]), springConfig);
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), springConfig);
 
-  // Opposite parallax drift for floating glass badges
-  const topBadgeX = useSpring(useTransform(mouseX, [-0.5, 0.5], [14, -14]), springConfig);
-  const topBadgeY = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), springConfig);
-  const bottomBadgeX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-14, 14]), springConfig);
-  const bottomBadgeY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-10, 10]), springConfig);
+  // Subtle opposite parallax drift for floating glass badges
+  const topBadgeX = useSpring(useTransform(mouseX, [-0.5, 0.5], [10, -10]), springConfig);
+  const topBadgeY = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), springConfig);
+  const bottomBadgeX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), springConfig);
+  const bottomBadgeY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-8, 8]), springConfig);
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
-    const el = cardRef.current;
+    const el = portraitWrapRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -54,9 +95,7 @@ export function Hero() {
     mouseY.set(y);
   };
 
-  const handleMouseEnter = () => {
-    setIsHovered(true);
-  };
+  const handleMouseEnter = () => setIsHovered(true);
 
   const handleMouseLeave = () => {
     setIsHovered(false);
@@ -76,33 +115,165 @@ export function Hero() {
       id="about"
       className="relative -mt-20 overflow-hidden border-b border-slate-200/80 pt-28 pb-16 transition-colors duration-300 dark:border-white/5 dark:bg-[#0B0F19] sm:pt-32 sm:pb-20 lg:min-h-[92vh] lg:pt-36 lg:pb-24"
     >
-      {/* Subtle Glowing Grid Background */}
+      {/* Full-Screen Cinematic Pre-Load Intro (0.0s – 1.8s, click/scroll to skip) */}
+      <AnimatePresence>
+        {isIntroActive && (
+          <motion.div
+            key="hero-intro-stage"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            onClick={() => setIsIntroActive(false)}
+            aria-hidden="true"
+            className="fixed inset-0 z-50 flex cursor-pointer flex-col items-center justify-center bg-gradient-to-b from-[#F8FAFC] via-[#F0F9FF] to-[#FFFFFF] px-6 dark:bg-gradient-to-b dark:from-[#0B0F19] dark:via-[#0E182B] dark:to-[#0B0F19]"
+          >
+            {/* Soft Ethereal Cyan / Blue Radial Glow */}
+            <div className="pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.22)_0%,rgba(59,130,246,0.14)_45%,transparent_72%)] blur-3xl sm:h-[520px] sm:w-[520px] dark:bg-[radial-gradient(circle,rgba(6,182,212,0.28)_0%,rgba(99,102,241,0.22)_46%,transparent_72%)]" />
+
+            {/* Centered Composition: 3 Rotating Rings + Opposite Dotted Orbit + Portrait */}
+            <div className="relative flex items-center justify-center">
+              {/* 3 Concentric Glowing Electric Cyan & Soft Blue Rings (Clockwise) */}
+              <motion.svg
+                viewBox="0 0 460 460"
+                className="pointer-events-none absolute h-[320px] w-[320px] sm:h-[430px] sm:w-[430px]"
+                fill="none"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
+              >
+                <defs>
+                  <linearGradient id="intro-ring-outer" x1="0" y1="0" x2="460" y2="460">
+                    <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.9" />
+                    <stop offset="50%" stopColor="#38BDF8" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#6366F1" stopOpacity="0.85" />
+                  </linearGradient>
+                  <linearGradient id="intro-ring-mid" x1="460" y1="0" x2="0" y2="460">
+                    <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.85" />
+                    <stop offset="100%" stopColor="#06B6D4" stopOpacity="0.7" />
+                  </linearGradient>
+                  <linearGradient id="intro-ring-inner" x1="0" y1="460" x2="460" y2="0">
+                    <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.75" />
+                    <stop offset="100%" stopColor="#6366F1" stopOpacity="0.75" />
+                  </linearGradient>
+                </defs>
+                {/* Ring 1 */}
+                <circle
+                  cx="230"
+                  cy="230"
+                  r="218"
+                  stroke="url(#intro-ring-outer)"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeDasharray="170 210 140 210"
+                />
+                {/* Ring 2 */}
+                <circle
+                  cx="230"
+                  cy="230"
+                  r="186"
+                  stroke="url(#intro-ring-mid)"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeDasharray="130 160 150 180"
+                />
+                {/* Ring 3 */}
+                <circle
+                  cx="230"
+                  cy="230"
+                  r="154"
+                  stroke="url(#intro-ring-inner)"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeDasharray="100 140 90 150"
+                />
+                <circle cx="230" cy="12" r="4" fill="#06B6D4" />
+                <circle cx="230" cy="448" r="3.5" fill="#6366F1" />
+              </motion.svg>
+
+              {/* Subtle Dotted Orbital Line Spinning in Opposite Direction */}
+              <motion.svg
+                viewBox="0 0 460 460"
+                className="pointer-events-none absolute h-[340px] w-[340px] sm:h-[455px] sm:w-[455px]"
+                fill="none"
+                animate={{ rotate: -360 }}
+                transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
+              >
+                <circle
+                  cx="230"
+                  cy="230"
+                  r="204"
+                  className="stroke-sky-500/35 dark:stroke-cyan-400/35"
+                  strokeWidth="1.3"
+                  strokeDasharray="3 10"
+                />
+                <circle
+                  cx="230"
+                  cy="230"
+                  r="170"
+                  className="stroke-indigo-400/30 dark:stroke-indigo-400/30"
+                  strokeWidth="1.1"
+                  strokeDasharray="2 9"
+                />
+              </motion.svg>
+
+              {/* Centered Transparent Portrait (shared layoutId glides into Hero column) */}
+              <motion.img
+                layoutId="hero-portrait"
+                src={HERO_DATA.portraitUrl}
+                alt="Salman Ahmed"
+                initial={{ scale: 0.85, opacity: 0 }}
+                animate={{ scale: 1.05, opacity: 1 }}
+                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 h-[310px] w-auto object-contain drop-shadow-[0_24px_48px_rgba(6,182,212,0.28)] sm:h-[420px]"
+                style={{
+                  WebkitMaskImage:
+                    'linear-gradient(to bottom, black 85%, transparent 100%)',
+                  maskImage:
+                    'linear-gradient(to bottom, black 85%, transparent 100%)',
+                }}
+              />
+            </div>
+
+            {/* Bottom Intro Label */}
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 6 }}
+              transition={{ delay: 0.2, duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-8 text-center text-xs font-medium tracking-[0.25em] text-slate-500 uppercase dark:text-slate-400 sm:text-sm"
+            >
+              SALMAN AHMED &bull; AI &amp; FULL-STACK
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Rich Layered Background: Dual Aurora Radial Glows + Radial-Masked Grid */}
       <div
         aria-hidden="true"
-        className="bg-tech-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_90%_80%_at_50%_45%,#000_55%,transparent_100%)]"
+        className="pointer-events-none absolute -top-24 -left-24 h-[520px] w-[520px] rounded-full bg-[#06B6D4]/15 blur-[130px] dark:bg-[#06B6D4]/18"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -bottom-24 h-[540px] w-[540px] rounded-full bg-[#6366F1]/16 blur-[135px] dark:bg-[#6366F1]/22"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 right-1/4 h-[380px] w-[380px] rounded-full bg-[#06B6D4]/10 blur-[110px] dark:bg-[#06B6D4]/12"
       />
 
-      {/* Ambient Radial Glows (Electric Cyan & Deep Indigo) */}
+      {/* Ultra-Subtle Radial-Masked Perspective Grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-12 left-0 h-[420px] w-[420px] -translate-x-1/3 rounded-full bg-[#06B6D4]/15 blur-[110px] dark:bg-[#06B6D4]/16"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-24 right-0 h-[480px] w-[480px] translate-x-1/4 rounded-full bg-[#6366F1]/15 blur-[120px] dark:bg-[#6366F1]/18"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 h-[280px] w-[520px] -translate-x-1/2 rounded-full bg-[#06B6D4]/10 blur-[100px] dark:bg-[#06B6D4]/10"
+        className="bg-tech-grid pointer-events-none absolute inset-0 opacity-75 [mask-image:radial-gradient(ellipse_78%_70%_at_50%_45%,#000_35%,transparent_100%)]"
       />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Content & CTAs */}
+          {/* Left Column: Content & CTAs (gently fades & slides up as intro finishes) */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
-            animate="visible"
+            animate={isIntroActive ? 'hidden' : 'visible'}
             className="lg:col-span-7"
           >
             {/* Status Pill Badge */}
@@ -247,16 +418,16 @@ export function Hero() {
                 </div>
               </div>
 
-              {/* Desktop / Tablet full stats strip (unchanged) */}
+              {/* Desktop / Tablet full stats strip */}
               <div className="hidden grid-cols-3 gap-0 sm:grid">
                 {QUICK_STATS.map((stat, idx) => (
                   <div
                     key={stat.label}
-                    className={`${
+                    className={
                       idx > 0
                         ? 'border-l border-slate-200 pl-6 dark:border-white/10'
                         : 'pr-6'
-                    }`}
+                    }
                   >
                     <p className="font-[var(--font-display)] text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                       {stat.highlight}
@@ -270,155 +441,114 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Open Cutout Portrait with Live Neural Network & Orbital Rings */}
-          <motion.div
-            ref={cardRef}
-            onMouseMove={handleMouseMove}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="relative flex min-h-[380px] items-end justify-center sm:min-h-[460px] lg:col-span-5 lg:min-h-[500px] lg:justify-end"
-          >
-            {/* z-0: Soft Radial Halo Glow Behind Portrait */}
+          {/* Right Column: Large Seamless Cutout Portrait + Neural Canvas + 3 Rotating Rings */}
+          <div className="-mt-4 flex items-end justify-center self-end lg:col-span-5 lg:-mt-8">
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(2,132,199,0.2)_0%,rgba(79,70,229,0.14)_45%,transparent_72%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(6,182,212,0.32)_0%,rgba(99,102,241,0.26)_48%,transparent_74%)] sm:h-[420px] sm:w-[420px] lg:h-[470px] lg:w-[470px]"
-            />
-
-            {/* z-0: Live Moving HTML5 Canvas Neural Network Behind Cutout Body */}
-            <HeroNeuralCanvas containerRef={cardRef} />
-
-            {/* z-0: Layered Concentric Translucent SVG Orbital Rings (Clockwise & Counter-Clockwise) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[46%] left-1/2 z-0 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 sm:h-[420px] sm:w-[420px] lg:h-[460px] lg:w-[460px]"
-            >
-              {/* Outer Ring — Clockwise */}
-              <motion.svg
-                viewBox="0 0 560 560"
-                className="absolute inset-0 h-full w-full"
-                fill="none"
-                animate={{ rotate: 360, opacity: [0.35, 0.72, 0.35] }}
-                transition={{
-                  rotate: { duration: 48, repeat: Infinity, ease: 'linear' },
-                  opacity: { duration: 6.5, repeat: Infinity, ease: 'easeInOut' },
-                }}
-              >
-                <defs>
-                  <linearGradient id="orbit-outer-grad" x1="0" y1="0" x2="560" y2="560">
-                    <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.8" />
-                    <stop offset="50%" stopColor="#3B82F6" stopOpacity="0.3" />
-                    <stop offset="100%" stopColor="#6366F1" stopOpacity="0.8" />
-                  </linearGradient>
-                </defs>
-                <circle
-                  cx="280"
-                  cy="280"
-                  r="262"
-                  className="stroke-sky-600/20 dark:stroke-slate-400/20"
-                  strokeWidth="1"
-                  strokeDasharray="6 10"
-                />
-                <circle
-                  cx="280"
-                  cy="280"
-                  r="262"
-                  stroke="url(#orbit-outer-grad)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeDasharray="190 360 120 360"
-                />
-                <circle cx="280" cy="18" r="4" className="fill-sky-600/60 dark:fill-[#06B6D4]" />
-                <circle cx="280" cy="542" r="3.5" className="fill-indigo-600/60 dark:fill-[#6366F1]" />
-              </motion.svg>
-
-              {/* Middle Ring — Counter-Clockwise */}
-              <motion.svg
-                viewBox="0 0 560 560"
-                className="absolute inset-0 h-full w-full"
-                fill="none"
-                animate={{ rotate: -360, opacity: [0.3, 0.68, 0.3] }}
-                transition={{
-                  rotate: { duration: 34, repeat: Infinity, ease: 'linear' },
-                  opacity: { duration: 5.2, repeat: Infinity, ease: 'easeInOut', delay: 0.8 },
-                }}
-              >
-                <defs>
-                  <linearGradient id="orbit-mid-grad" x1="560" y1="0" x2="0" y2="560">
-                    <stop offset="0%" stopColor="#6366F1" stopOpacity="0.8" />
-                    <stop offset="50%" stopColor="#06B6D4" stopOpacity="0.4" />
-                    <stop offset="100%" stopColor="#6366F1" stopOpacity="0.65" />
-                  </linearGradient>
-                </defs>
-                <circle
-                  cx="280"
-                  cy="280"
-                  r="214"
-                  className="stroke-indigo-600/20 dark:stroke-indigo-400/20"
-                  strokeWidth="1"
-                />
-                <circle
-                  cx="280"
-                  cy="280"
-                  r="214"
-                  stroke="url(#orbit-mid-grad)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeDasharray="140 240 200 260"
-                />
-                <circle cx="66" cy="280" r="3.5" className="fill-indigo-600/55 dark:fill-[#6366F1]" />
-                <circle cx="494" cy="280" r="3" className="fill-sky-600/55 dark:fill-[#06B6D4]" />
-              </motion.svg>
-
-              {/* Inner Ring — Clockwise */}
-              <motion.svg
-                viewBox="0 0 560 560"
-                className="absolute inset-0 h-full w-full"
-                fill="none"
-                animate={{ rotate: 360, opacity: [0.28, 0.62, 0.28] }}
-                transition={{
-                  rotate: { duration: 24, repeat: Infinity, ease: 'linear' },
-                  opacity: { duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 1.4 },
-                }}
-              >
-                <defs>
-                  <linearGradient id="orbit-inner-grad" x1="0" y1="560" x2="560" y2="0">
-                    <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.75" />
-                    <stop offset="100%" stopColor="#6366F1" stopOpacity="0.7" />
-                  </linearGradient>
-                </defs>
-                <circle
-                  cx="280"
-                  cy="280"
-                  r="168"
-                  className="stroke-sky-600/20 dark:stroke-cyan-400/20"
-                  strokeWidth="1"
-                  strokeDasharray="3 8"
-                />
-                <circle
-                  cx="280"
-                  cy="280"
-                  r="168"
-                  stroke="url(#orbit-inner-grad)"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeDasharray="100 175 85 190"
-                />
-              </motion.svg>
-            </div>
-
-            {/* z-10: Open Transparent Cutout Portrait (Zero Square Box, Soft Bottom Fade) */}
-            <div
+              ref={portraitWrapRef}
+              onMouseMove={handleMouseMove}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
               style={{ perspective: 1100 }}
-              className="relative z-10 mx-auto w-full max-w-xs sm:max-w-[390px] lg:mx-0 lg:max-w-[440px]"
+              className="relative mx-auto flex w-full max-w-[580px] items-end justify-center lg:max-w-[650px]"
             >
+              {/* z-0: Soft Radial Halo Directly Behind Portrait */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[46%] left-1/2 z-0 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(2,132,199,0.22)_0%,rgba(79,70,229,0.14)_46%,transparent_72%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(6,182,212,0.32)_0%,rgba(99,102,241,0.25)_48%,transparent_74%)] sm:h-[420px] sm:w-[420px] lg:h-[520px] lg:w-[520px] xl:h-[560px] xl:w-[560px]"
+              />
+
+              {/* z-0: Live Interactive HTML5 Canvas Neural Network */}
+              <HeroNeuralCanvas containerRef={portraitWrapRef} />
+
+              {/* z-0: Continuous 3 Concentric Rings + Opposite-Spinning Dotted Orbit */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-[44%] left-1/2 z-0 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 sm:h-[410px] sm:w-[410px] lg:h-[500px] lg:w-[500px] xl:h-[545px] xl:w-[545px]"
+              >
+                {/* 3 Concentric Glowing Rings (Clockwise) */}
+                <motion.svg
+                  viewBox="0 0 460 460"
+                  className="absolute inset-0 h-full w-full"
+                  fill="none"
+                  animate={{ rotate: 360, opacity: [0.4, 0.78, 0.4] }}
+                  transition={{
+                    rotate: { duration: 12, repeat: Infinity, ease: 'linear' },
+                    opacity: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
+                  }}
+                >
+                  <defs>
+                    <linearGradient id="hero-orbit-1" x1="0" y1="0" x2="460" y2="460">
+                      <stop offset="0%" stopColor="#06B6D4" stopOpacity="0.85" />
+                      <stop offset="50%" stopColor="#38BDF8" stopOpacity="0.35" />
+                      <stop offset="100%" stopColor="#6366F1" stopOpacity="0.85" />
+                    </linearGradient>
+                  </defs>
+                  <circle
+                    cx="230"
+                    cy="230"
+                    r="218"
+                    stroke="url(#hero-orbit-1)"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeDasharray="165 230 130 230"
+                  />
+                  <circle
+                    cx="230"
+                    cy="230"
+                    r="186"
+                    stroke="url(#hero-orbit-1)"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeDasharray="120 180 140 180"
+                    opacity="0.75"
+                  />
+                  <circle
+                    cx="230"
+                    cy="230"
+                    r="154"
+                    stroke="url(#hero-orbit-1)"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                    strokeDasharray="90 150 100 150"
+                    opacity="0.6"
+                  />
+                  <circle cx="230" cy="12" r="3.5" className="fill-sky-600/60 dark:fill-[#06B6D4]" />
+                  <circle cx="230" cy="448" r="3.5" className="fill-indigo-600/60 dark:fill-[#6366F1]" />
+                </motion.svg>
+
+                {/* Opposite-Spinning Dotted Orbital Path */}
+                <motion.svg
+                  viewBox="0 0 460 460"
+                  className="absolute inset-0 h-full w-full"
+                  fill="none"
+                  animate={{ rotate: -360 }}
+                  transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
+                >
+                  <circle
+                    cx="230"
+                    cy="230"
+                    r="204"
+                    className="stroke-sky-600/25 dark:stroke-cyan-400/25"
+                    strokeWidth="1.2"
+                    strokeDasharray="3 10"
+                  />
+                  <circle
+                    cx="230"
+                    cy="230"
+                    r="170"
+                    className="stroke-indigo-500/20 dark:stroke-indigo-400/25"
+                    strokeWidth="1.1"
+                    strokeDasharray="2 9"
+                  />
+                </motion.svg>
+              </div>
+
+              {/* z-10: Portrait + Tightly Anchored Badges Inside One Wrapper */}
               <motion.div
-                animate={isHovered ? { y: 0 } : { y: [0, -6, 0] }}
+                animate={isIntroActive || isHovered ? { y: 0 } : { y: [0, -6, 0] }}
                 transition={
                   isHovered
-                    ? { duration: 0.35, ease: 'easeOut' }
+                    ? { duration: 0.3, ease: 'easeOut' }
                     : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
                 }
                 style={{
@@ -426,47 +556,71 @@ export function Hero() {
                   rotateY,
                   transformStyle: 'preserve-3d',
                 }}
-                className="relative"
+                className="relative flex w-fit items-end justify-center"
               >
-                <img
-                  src={HERO_DATA.portraitUrl}
-                  alt="Portrait of Salman Ahmed — AI & Full-Stack Software Developer"
-                  className="relative z-10 mx-auto block h-[380px] w-auto object-contain object-bottom drop-shadow-[0_18px_36px_rgba(6,182,212,0.18)] transition-transform duration-500 ease-out sm:h-[450px] md:h-[520px]"
-                  style={{
-                    transform: isHovered ? 'scale(1.02)' : 'scale(1)',
-                    WebkitMaskImage:
-                      'linear-gradient(to bottom, black 85%, transparent 100%)',
-                    maskImage:
-                      'linear-gradient(to bottom, black 85%, transparent 100%)',
-                  }}
-                />
+                {!isIntroActive ? (
+                  <motion.img
+                    layoutId="hero-portrait"
+                    src={HERO_DATA.portraitUrl}
+                    alt="Portrait of Salman Ahmed — AI & Full-Stack Software Developer"
+                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative z-10 block h-[400px] w-auto object-contain object-bottom drop-shadow-[0_18px_36px_rgba(6,182,212,0.18)] transition-transform duration-500 ease-out sm:h-[460px] lg:h-[580px] xl:h-[640px]"
+                    style={{
+                      transform: isHovered ? 'scale(1.02)' : 'scale(1)',
+                      WebkitMaskImage:
+                        'linear-gradient(to bottom, black 86%, transparent 100%)',
+                      maskImage:
+                        'linear-gradient(to bottom, black 86%, transparent 100%)',
+                    }}
+                  />
+                ) : (
+                  /* Invisible layout spacer while centered intro overlay runs */
+                  <div
+                    aria-hidden="true"
+                    className="h-[400px] w-[300px] sm:h-[460px] sm:w-[345px] lg:h-[580px] lg:w-[435px] xl:h-[640px] xl:w-[480px]"
+                  />
+                )}
 
-                {/* Top-Left Floating Glass Badge (Adaptive Light/Dark + Opposite Parallax Drift) */}
+                {/* Top-Left Floating Glass Badge — near upper-left shoulder */}
                 <motion.div
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={
+                    !isIntroActive
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 0, scale: 0.85 }
+                  }
+                  transition={{ delay: 0.3, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   style={{
                     x: topBadgeX,
                     y: topBadgeY,
                     transform: 'translateZ(36px)',
                   }}
-                  className="pointer-events-none absolute top-10 left-1 z-20 rounded-xl border border-slate-300/80 bg-white/80 px-3 py-1.5 text-[11px] font-semibold text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:top-14 sm:-left-4 sm:px-4 sm:py-2 sm:text-sm"
+                  className="pointer-events-none absolute top-14 left-0 z-20 rounded-xl border border-slate-300/80 bg-white/85 px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:px-3.5 sm:py-2 sm:text-xs lg:top-24 lg:-left-2 lg:text-sm"
                 >
                   BS AI — BBS-UTECH
                 </motion.div>
 
-                {/* Bottom-Right Floating Glass Badge (Adaptive Light/Dark + Opposite Parallax Drift) */}
+                {/* Bottom-Right Floating Glass Badge — near lower-right waist */}
                 <motion.div
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  animate={
+                    !isIntroActive
+                      ? { opacity: 1, scale: 1 }
+                      : { opacity: 0, scale: 0.85 }
+                  }
+                  transition={{ delay: 0.4, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   style={{
                     x: bottomBadgeX,
                     y: bottomBadgeY,
                     transform: 'translateZ(36px)',
                   }}
-                  className="pointer-events-none absolute right-1 bottom-12 z-20 rounded-xl border border-slate-300/80 bg-white/80 px-3 py-1.5 text-[11px] font-semibold text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:-right-3 sm:bottom-16 sm:px-4 sm:py-2 sm:text-sm"
+                  className="pointer-events-none absolute right-0 bottom-16 z-20 rounded-xl border border-slate-300/80 bg-white/85 px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:px-3.5 sm:py-2 sm:text-xs lg:right-0 lg:bottom-24 lg:text-sm"
                 >
                   Full-Stack &amp; AI
                 </motion.div>
               </motion.div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
