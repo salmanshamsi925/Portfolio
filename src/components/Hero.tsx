@@ -418,20 +418,20 @@ export function Hero() {
               </div>
 
               {/* Desktop / Tablet full stats strip */}
-              <div className="hidden grid-cols-3 gap-0 sm:grid">
+              <div className="hidden grid-cols-[1fr_0.88fr_1.32fr] gap-0 sm:grid">
                 {QUICK_STATS.map((stat, idx) => (
                   <div
                     key={stat.label}
                     className={
                       idx > 0
-                        ? 'border-l border-slate-200 pl-6 dark:border-white/10'
-                        : 'pr-6'
+                        ? 'border-l border-slate-200 pl-5 dark:border-white/10'
+                        : 'pr-5'
                     }
                   >
-                    <p className="font-[var(--font-display)] text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                    <p className="font-[var(--font-display)] text-xl font-bold tracking-tight whitespace-nowrap text-slate-900 dark:text-white">
                       {stat.highlight}
                     </p>
-                    <p className="mt-0.5 text-[13px] font-medium text-slate-600 dark:text-slate-400">
+                    <p className="mt-0.5 text-[13px] font-medium whitespace-nowrap text-slate-600 dark:text-slate-400">
                       {stat.label}
                     </p>
                   </div>
