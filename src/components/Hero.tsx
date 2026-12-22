@@ -581,7 +581,7 @@ export function Hero() {
                   />
                 )}
 
-                {/* Top-Left Floating Glass Badge — near upper-left shoulder */}
+                {/* Top-Left Floating Glass Badge — clear of face/hair on mobile & desktop */}
                 <motion.div
                   initial={{ opacity: 0, scale: 0.85 }}
                   animate={
@@ -595,7 +595,7 @@ export function Hero() {
                     y: topBadgeY,
                     transform: 'translateZ(36px)',
                   }}
-                  className="pointer-events-none absolute top-14 left-0 z-20 rounded-xl border border-slate-300/80 bg-white/85 px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:px-3.5 sm:py-2 sm:text-xs lg:top-24 lg:-left-2 lg:text-sm"
+                  className="pointer-events-none absolute top-1 -left-2 z-20 rounded-xl border border-slate-300/80 bg-white/85 px-2.5 py-1 text-[10.5px] font-semibold whitespace-nowrap text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:top-6 sm:-left-4 sm:px-3.5 sm:py-2 sm:text-xs lg:top-16 lg:-left-6 lg:text-sm"
                 >
                   BS AI — BBS-UTECH
                 </motion.div>
@@ -614,7 +614,7 @@ export function Hero() {
                     y: bottomBadgeY,
                     transform: 'translateZ(36px)',
                   }}
-                  className="pointer-events-none absolute right-0 bottom-16 z-20 rounded-xl border border-slate-300/80 bg-white/85 px-3 py-1.5 text-[11px] font-semibold whitespace-nowrap text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:px-3.5 sm:py-2 sm:text-xs lg:right-0 lg:bottom-24 lg:text-sm"
+                  className="pointer-events-none absolute right-0 bottom-12 z-20 rounded-xl border border-slate-300/80 bg-white/85 px-2.5 py-1 text-[10.5px] font-semibold whitespace-nowrap text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:bottom-16 sm:px-3.5 sm:py-2 sm:text-xs lg:right-0 lg:bottom-24 lg:text-sm"
                 >
                   Full-Stack &amp; AI
                 </motion.div>
