@@ -122,7 +122,7 @@ function EventPhotoCard({
       onClick={onClick}
       whileHover={{ y: -3 }}
       transition={{ duration: 0.2 }}
-      className="group relative aspect-[16/10] w-[158px] shrink-0 snap-start overflow-hidden rounded-xl border border-slate-300/80 bg-slate-900 text-left shadow-sm transition-colors hover:border-cyan-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-white/15 sm:w-[248px]"
+      className="group relative aspect-[16/10] min-w-[245px] max-w-[280px] shrink-0 snap-start overflow-hidden rounded-xl border border-slate-300/80 bg-[#0B1224] text-left shadow-sm transition-colors hover:border-cyan-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-white/15"
     >
       {!imgFailed ? (
         <img
@@ -133,28 +133,22 @@ function EventPhotoCard({
           className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
         />
       ) : (
-        <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] via-[#13223D] to-[#1A1F3C] p-4 text-center">
+        <div className="relative flex h-full w-full items-start justify-start bg-gradient-to-br from-[#0B1224] via-[#102038] to-[#0D1628] p-4">
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(6,182,212,0.18),transparent_70%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_35%,rgba(6,182,212,0.22),transparent_65%),radial-gradient(circle_at_80%_20%,rgba(99,102,241,0.18),transparent_60%)]"
           />
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/30 bg-cyan-400/10 text-cyan-300">
-            <Camera className="h-5 w-5" />
+          <span className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/10 text-slate-200 backdrop-blur-sm">
+            <Camera className="h-4 w-4" />
           </span>
-          <p className="relative mt-2.5 text-xs font-semibold text-white">
-            {item.caption}
-          </p>
-          <p className="relative mt-0.5 text-[11px] text-slate-400">
-            {item.location}
-          </p>
         </div>
       )}
 
-      {/* Bottom Glass Caption Bar */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent px-3 pt-6 pb-2.5">
-        <span className="inline-block rounded-md bg-slate-950/65 px-2 py-0.5 text-[11px] font-semibold text-white backdrop-blur-sm">
+      {/* Single Clean Title at the Bottom (Zero Duplicate Text) */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent px-4 pt-8 pb-3">
+        <p className="truncate text-sm font-semibold text-white">
           {item.caption}
-        </span>
+        </p>
       </div>
     </motion.button>
   );
@@ -237,12 +231,12 @@ export function EducationAndAwards() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+          className="flex flex-col items-center justify-between gap-5 text-center lg:flex-row lg:items-end lg:gap-6 lg:text-left"
         >
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white/85 px-4 py-1.5 font-[var(--font-mono)] text-xs font-medium tracking-wider text-slate-700 backdrop-blur-md dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-300">
               <span className="h-2 w-2 rounded-full bg-[#06B6D4] shadow-[0_0_8px_rgba(6,182,212,0.9)]" />
-              <span>05 // HONORS &amp; RECOGNITION</span>
+              <span>[ 05 // HONORS &amp; RECOGNITION ]</span>
             </span>
 
             <h2 className="mt-5 font-[var(--font-display)] text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
@@ -252,12 +246,12 @@ export function EducationAndAwards() {
               </span>
             </h2>
 
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/85">
+            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/85 lg:mx-0">
               Recognitions, competition wins, technical certifications, and on-field experience in AI and cybersecurity.
             </p>
           </div>
 
-          <div className="shrink-0 self-start lg:self-end">
+          <div className="shrink-0 self-center lg:self-end">
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white/85 px-4 py-1.5 font-[var(--font-mono)] text-xs font-semibold text-slate-700 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-[#111827]/80 dark:text-slate-200">
               <span>Awards: 3 &bull; Events: 4+</span>
             </span>
@@ -352,8 +346,8 @@ export function EducationAndAwards() {
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10"
         >
-          <div className="mb-3 flex items-center justify-between gap-4">
-            <h3 className="font-[var(--font-mono)] text-xs font-semibold tracking-wider text-slate-600 dark:text-slate-300">
+          <div className="mb-3.5 flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+            <h3 className="font-[var(--font-mono)] text-xs font-semibold tracking-wider text-slate-700 dark:text-slate-300">
               EVENT HIGHLIGHTS &amp; TECH EXPOS
             </h3>
             <span className="inline-flex items-center gap-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
@@ -362,9 +356,9 @@ export function EducationAndAwards() {
             </span>
           </div>
 
-          <div className="relative rounded-2xl border border-slate-300/80 bg-white/75 p-4 backdrop-blur-xl dark:border-cyan-400/20 dark:bg-[#111827]/70">
+          <div className="sm:relative sm:rounded-2xl sm:border sm:border-slate-300/80 sm:bg-white/75 sm:p-4 sm:backdrop-blur-xl sm:dark:border-cyan-400/20 sm:dark:bg-[#111827]/70">
             <div className="flex items-center gap-3">
-              {/* Left Scroll Arrow */}
+              {/* Left Scroll Arrow (desktop/tablet) */}
               <button
                 type="button"
                 onClick={() => scrollGallery('left')}
@@ -377,7 +371,7 @@ export function EducationAndAwards() {
               {/* Touch-Scrollable Photo Strip */}
               <div
                 ref={galleryRef}
-                className="flex flex-1 snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-3.5"
+                className="-mx-4 flex flex-1 snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:pb-1"
               >
                 {EVENT_HIGHLIGHTS.map((item, idx) => (
                   <EventPhotoCard
@@ -388,7 +382,7 @@ export function EducationAndAwards() {
                 ))}
               </div>
 
-              {/* Right Scroll Arrow */}
+              {/* Right Scroll Arrow (desktop/tablet) */}
               <button
                 type="button"
                 onClick={() => scrollGallery('right')}

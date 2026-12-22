@@ -367,7 +367,7 @@ export const HONORS_CARDS: HonorCardItem[] = [
 export const EVENT_HIGHLIGHTS: EventPhotoItem[] = [
   {
     id: 'event-1',
-    caption: 'NASTP Silicon 1',
+    caption: 'NASTP Silicon 1 • 2026',
     location: 'Tech Career Expo 2026',
     imageUrl: '/images/event-1.jpg',
   },
