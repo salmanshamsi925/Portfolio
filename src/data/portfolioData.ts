@@ -110,7 +110,7 @@ export const HERO_DATA = {
   headline: 'AI & Full-Stack Software Developer | BS Artificial Intelligence',
   subheadline:
     'Final-year BS AI student (CGPA 3.49/4.00) at BBS-UTECH, Khairpur Mirs. Building scalable, production-ready AI-powered web applications and SaaS platforms with Python, FastAPI, React, and TypeScript, backed by foundational Blue Team cybersecurity.',
-  resumeUrl: '/Salman_Ahmed_CV.pdf',
+  resumeUrl: '/Salman-Ahmed-CV.pdf',
   portraitUrl: '/images/hero-salman.png',
   location: 'Sindh, Pakistan',
   email: 'salmanshamsi925@gmail.com',

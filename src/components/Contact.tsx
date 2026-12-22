@@ -332,7 +332,7 @@ export function Contact({ onShowToast }: ContactProps) {
                   <motion.a
                     whileTap={{ scale: 0.97 }}
                     href={HERO_DATA.resumeUrl}
-                    download="Salman_Ahmed_CV.pdf"
+                    download="Salman-Ahmed-CV.pdf"
                     className="flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-slate-800 transition-colors hover:border-cyan-500/50 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-100 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300 sm:px-4 sm:text-sm"
                   >
                     <FileText className="h-[17px] w-[17px] shrink-0 text-[#06B6D4] sm:h-[18px] sm:w-[18px]" />

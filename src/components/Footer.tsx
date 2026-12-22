@@ -116,7 +116,7 @@ export function Footer() {
             </a>
             <a
               href={HERO_DATA.resumeUrl}
-              download="Salman_Ahmed_CV.pdf"
+              download="Salman-Ahmed-CV.pdf"
               aria-label="Download CV"
               title="Download CV"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300/80 bg-white/80 text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-cyan-600 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300 lg:h-9 lg:w-9 lg:rounded-lg"

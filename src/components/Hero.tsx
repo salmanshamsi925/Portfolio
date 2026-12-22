@@ -330,7 +330,7 @@ export function Hero() {
 
               <a
                 href={HERO_DATA.resumeUrl}
-                download="Salman_Ahmed_CV.pdf"
+                download="Salman-Ahmed-CV.pdf"
                 className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/85 px-5 py-3 text-sm font-semibold text-slate-800 shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-500/50 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-100 dark:hover:border-cyan-400/45 dark:hover:bg-white/10 dark:hover:text-cyan-300 sm:w-auto"
               >
                 <Download className="h-4 w-4" />

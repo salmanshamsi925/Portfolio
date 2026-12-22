@@ -132,7 +132,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
 
           <a
             href={HERO_DATA.resumeUrl}
-            download="Salman_Ahmed_CV.pdf"
+            download="Salman-Ahmed-CV.pdf"
             className="hidden min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300/90 bg-white/80 px-3.5 py-2 text-xs font-semibold text-slate-800 transition-all hover:border-cyan-500/50 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 dark:border-white/15 dark:bg-white/5 dark:text-slate-100 dark:hover:border-cyan-400/45 dark:hover:bg-white/10 dark:hover:text-cyan-300 md:inline-flex"
           >
             <Download className="h-3.5 w-3.5" />
@@ -203,7 +203,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
               <div className="grid grid-cols-1 gap-2.5 pt-3 sm:grid-cols-2">
                 <a
                   href={HERO_DATA.resumeUrl}
-                  download="Salman_Ahmed_CV.pdf"
+                  download="Salman-Ahmed-CV.pdf"
                   className="flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 dark:border-white/15 dark:bg-white/5 dark:text-slate-100"
                 >
                   <Download className="h-4 w-4" />
