@@ -22,14 +22,14 @@ function TimelineCard({
 
   return (
     <div className="relative grid grid-cols-1 md:grid-cols-2 md:gap-12">
-      {/* Glowing Timeline Node — Centered on line (Left on mobile, Center on desktop) */}
-      <div className="absolute top-6 left-5 z-20 -translate-x-1/2 md:top-1/2 md:left-1/2 md:-translate-y-1/2">
+      {/* Glowing Timeline Node — Centered on line (Left edge on mobile, Center on desktop) */}
+      <div className="absolute top-5 left-4 z-20 -translate-x-1/2 md:top-1/2 md:left-1/2 md:-translate-y-1/2">
         <motion.div
           initial={{ scale: 0.6, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="relative flex h-11 w-11 items-center justify-center md:h-14 md:w-14"
+          className="relative flex h-10 w-10 items-center justify-center md:h-14 md:w-14"
         >
           {/* Soft Outer Pulsing Halo */}
           <motion.span
@@ -56,7 +56,7 @@ function TimelineCard({
 
       {/* Alternating Card Column Placement */}
       <div
-        className={`pl-14 md:pl-0 ${
+        className={`pl-11 md:pl-0 ${
           isLeft ? 'md:col-start-1 md:pr-4' : 'md:col-start-2 md:pl-4'
         }`}
       >
@@ -81,32 +81,39 @@ function TimelineCard({
           />
 
           {/* Frosted Dark Glass Card Surface */}
-          <div className="relative rounded-[calc(1rem-1px)] bg-white/90 p-5 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:bg-[#111827]/70 sm:p-7">
-            {/* Top Row: Date Pill + Certified Badge */}
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-300/80 bg-slate-100/90 px-3 py-1 font-[var(--font-mono)] text-xs font-medium text-slate-700 dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-200">
-                <Calendar className="h-3.5 w-3.5 text-[#06B6D4]" />
+          <div className="relative rounded-[calc(1rem-1px)] bg-white/90 p-4 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:bg-[#111827]/70 sm:p-6">
+            {/* Top Row: Date Pill + Certified Badge (clean single-line pills) */}
+            <div className="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-300/80 bg-slate-100/90 px-3 py-1 font-[var(--font-mono)] text-xs font-medium text-slate-700 dark:border-white/12 dark:bg-white/[0.06] dark:text-slate-200">
+                <Calendar className="h-3.5 w-3.5 shrink-0 text-[#06B6D4]" />
                 <span>{exp.period}</span>
               </span>
 
               {exp.certified && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-800 dark:border-cyan-400/35 dark:bg-cyan-400/10 dark:text-cyan-300">
-                  <Award className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-cyan-500/35 bg-cyan-500/10 px-3 py-1 text-xs font-semibold text-cyan-800 dark:border-cyan-400/35 dark:bg-cyan-400/10 dark:text-cyan-300">
+                  <Award className="h-3.5 w-3.5 shrink-0" />
                   <span>Certified</span>
                 </span>
               )}
             </div>
 
-            {/* Role Title & Organization */}
-            <h3 className="mt-4 font-[var(--font-display)] text-lg font-bold tracking-tight text-slate-900 dark:text-white sm:text-xl">
-              {exp.role}
+            {/* Role Title & Organization (keep C-STAR Society unbroken) */}
+            <h3 className="mt-3.5 font-[var(--font-display)] text-[1.02rem] font-bold leading-snug tracking-tight text-slate-900 min-[400px]:text-lg dark:text-white sm:mt-4 sm:text-xl">
+              {exp.role.includes('C-STAR Society') ? (
+                <>
+                  Finance Secretary &mdash;{' '}
+                  <span className="whitespace-nowrap">C-STAR Society</span>
+                </>
+              ) : (
+                exp.role
+              )}
             </h3>
-            <p className="mt-0.5 text-sm font-medium text-slate-600 dark:text-slate-300/90">
+            <p className="mt-0.5 text-[13px] font-medium text-slate-600 dark:text-slate-300/90 sm:text-sm">
               {exp.organization}
             </p>
 
             {/* Skill / Tag Pills */}
-            <div className="mt-3.5 flex flex-wrap gap-2">
+            <div className="mt-3.5 flex flex-wrap gap-1.5 sm:gap-2">
               {exp.tags.map((tag) => (
                 <span
                   key={tag}
@@ -135,9 +142,9 @@ function TimelineCard({
               ))}
             </ul>
 
-            {/* Footer Tag */}
-            <div className="mt-5">
-              <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-100/90 px-3 py-1 text-[11px] font-medium text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
+            {/* Footer Tag (clean single-line badge) */}
+            <div className="mt-4 sm:mt-5">
+              <span className="inline-flex items-center whitespace-nowrap rounded-full border border-slate-200 bg-slate-100/90 px-3 py-1 text-[10.5px] font-medium text-slate-600 min-[400px]:text-[11px] dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
                 {exp.footerTag}
               </span>
             </div>
@@ -177,18 +184,18 @@ export function Experience() {
         className="pointer-events-none absolute bottom-10 left-0 h-[420px] w-[420px] -translate-x-1/4 rounded-full bg-[#6366F1]/12 blur-[120px] dark:bg-[#6366F1]/16"
       />
 
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="max-w-2xl"
+          className="mx-auto max-w-2xl text-center md:mx-0 md:text-left"
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white/85 px-4 py-1.5 font-[var(--font-mono)] text-xs font-medium tracking-wider text-slate-700 backdrop-blur-md dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-300">
             <span className="h-2 w-2 rounded-full bg-[#06B6D4] shadow-[0_0_8px_rgba(6,182,212,0.9)]" />
-            <span>04 // PROFESSIONAL EXPERIENCE</span>
+            <span>[ 04 // PROFESSIONAL EXPERIENCE ]</span>
           </span>
 
           <h2 className="mt-5 font-[var(--font-display)] text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
@@ -198,27 +205,27 @@ export function Experience() {
             </span>
           </h2>
 
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/85">
+          <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/85 md:mx-0">
             Internships, community outreach, and university leadership roles driving technical and social impact.
           </p>
         </motion.div>
 
         {/* Alternating Vertical Timeline Container */}
-        <div ref={timelineRef} className="relative mt-14">
+        <div ref={timelineRef} className="relative mt-10 md:mt-14">
           {/* Base Static Faint Rail */}
           <div
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-5 w-[2px] -translate-x-1/2 bg-slate-200 dark:bg-white/10 md:left-1/2"
+            className="absolute top-0 bottom-0 left-4 w-[2px] -translate-x-1/2 bg-slate-200 dark:bg-white/10 md:left-1/2"
           />
 
           {/* Scroll-Drawing Glowing Gradient Line */}
           <motion.div
             aria-hidden="true"
             style={{ scaleY: lineScaleY }}
-            className="absolute top-0 bottom-0 left-5 w-[2px] -translate-x-1/2 origin-top bg-gradient-to-b from-[#06B6D4] via-[#6366F1] to-transparent shadow-[0_0_12px_rgba(6,182,212,0.65)] md:left-1/2"
+            className="absolute top-0 bottom-0 left-4 w-[2px] -translate-x-1/2 origin-top bg-gradient-to-b from-[#06B6D4] via-[#6366F1] to-transparent shadow-[0_0_12px_rgba(6,182,212,0.65)] md:left-1/2"
           />
 
-          <div className="space-y-10 md:space-y-12">
+          <div className="space-y-6 md:space-y-12">
             {EXPERIENCES.map((exp, index) => (
               <TimelineCard key={exp.id} exp={exp} index={index} />
             ))}

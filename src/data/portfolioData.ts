@@ -309,7 +309,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     id: 'cstar-finance',
     role: 'Finance Secretary — C-STAR Society',
     organization: 'BBS-UTECH, Khairpur Mirs',
-    period: '2025 – Present • Leadership Role',
+    period: '2025 – Present • Leadership',
     certified: false,
     iconName: 'users',
     accent: 'cyan',
