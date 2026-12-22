@@ -340,7 +340,7 @@ export function Hero() {
               </a>
 
               {/* Social Glass Icon Buttons */}
-              <div className="flex items-center gap-2.5 pt-1 sm:pt-0">
+              <div className="flex items-center justify-center gap-2.5 pt-1 sm:justify-start sm:pt-0">
                 <a
                   href={HERO_DATA.linkedinUrl}
                   target="_blank"
@@ -390,30 +390,30 @@ export function Hero() {
               variants={itemVariants}
               className="mt-8 border-t border-slate-200 pt-5 dark:border-white/10 sm:mt-10 sm:pt-6"
             >
-              {/* Compact 3-column mini strip on mobile */}
-              <div className="grid grid-cols-3 divide-x divide-slate-200 text-center dark:divide-white/10 sm:hidden">
-                <div className="px-1.5">
-                  <p className="font-[var(--font-display)] text-base font-bold text-slate-900 dark:text-white">
-                    3.49
+              {/* Compact 3-column mini strip on mobile (single-row, zero awkward wrap) */}
+              <div className="grid grid-cols-[1fr_1fr_1.28fr] divide-x divide-slate-200 text-center dark:divide-white/10 sm:hidden">
+                <div className="min-w-0 px-1">
+                  <p className="font-[var(--font-display)] text-[11.5px] font-bold whitespace-nowrap text-slate-900 min-[400px]:text-[13px] dark:text-white">
+                    3.49 / 4.00
                   </p>
-                  <p className="mt-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400">
+                  <p className="mt-0.5 text-[9.5px] font-medium whitespace-nowrap text-slate-500 min-[400px]:text-[10.5px] dark:text-slate-400">
                     CGPA Honors
                   </p>
                 </div>
-                <div className="px-1.5">
-                  <p className="font-[var(--font-display)] text-base font-bold text-slate-900 dark:text-white">
+                <div className="min-w-0 px-1">
+                  <p className="font-[var(--font-display)] text-[11.5px] font-bold whitespace-nowrap text-slate-900 min-[400px]:text-[13px] dark:text-white">
                     3rd Place
                   </p>
-                  <p className="mt-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400">
+                  <p className="mt-0.5 text-[9.5px] font-medium whitespace-nowrap text-slate-500 min-[400px]:text-[10.5px] dark:text-slate-400">
                     QUEST Plugin Day
                   </p>
                 </div>
-                <div className="px-1.5">
-                  <p className="font-[var(--font-display)] text-base font-bold text-slate-900 dark:text-white">
-                    Regional
+                <div className="min-w-0 px-1">
+                  <p className="font-[var(--font-display)] text-[11.5px] font-bold whitespace-nowrap text-slate-900 min-[400px]:text-[13px] dark:text-white">
+                    Regional Qualifier
                   </p>
-                  <p className="mt-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-400">
-                    Cyber Hackathon &apos;26
+                  <p className="mt-0.5 text-[9.5px] font-medium whitespace-nowrap text-slate-500 min-[400px]:text-[10.5px] dark:text-slate-400">
+                    Cyber Hackathon
                   </p>
                 </div>
               </div>
@@ -595,7 +595,7 @@ export function Hero() {
                     y: topBadgeY,
                     transform: 'translateZ(36px)',
                   }}
-                  className="pointer-events-none absolute top-1 -left-2 z-20 rounded-xl border border-slate-300/80 bg-white/85 px-2.5 py-1 text-[10.5px] font-semibold whitespace-nowrap text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:top-6 sm:-left-4 sm:px-3.5 sm:py-2 sm:text-xs lg:top-16 lg:-left-6 lg:text-sm"
+                  className="pointer-events-none absolute top-4 left-2 z-20 rounded-xl border border-slate-300/80 bg-white/85 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:left-4 sm:px-3.5 sm:py-2 sm:text-xs lg:top-16 lg:-left-6 lg:text-sm"
                 >
                   BS AI — BBS-UTECH
                 </motion.div>
@@ -614,7 +614,7 @@ export function Hero() {
                     y: bottomBadgeY,
                     transform: 'translateZ(36px)',
                   }}
-                  className="pointer-events-none absolute right-0 bottom-12 z-20 rounded-xl border border-slate-300/80 bg-white/85 px-2.5 py-1 text-[10.5px] font-semibold whitespace-nowrap text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:bottom-16 sm:px-3.5 sm:py-2 sm:text-xs lg:right-0 lg:bottom-24 lg:text-sm"
+                  className="pointer-events-none absolute right-2 bottom-12 z-20 rounded-xl border border-slate-300/80 bg-white/85 px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap text-slate-900 shadow-lg backdrop-blur-md dark:border-white/20 dark:bg-[#1E293B]/80 dark:text-white sm:right-4 sm:bottom-16 sm:px-3.5 sm:py-2 sm:text-xs lg:right-0 lg:bottom-24 lg:text-sm"
                 >
                   Full-Stack &amp; AI
                 </motion.div>
