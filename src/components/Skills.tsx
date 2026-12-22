@@ -348,7 +348,7 @@ function SkillBentoCard({ category }: { category: SkillCategory }) {
       />
 
       {/* Frosted Glass Card Surface */}
-      <div className="relative h-full rounded-[calc(1rem-1px)] bg-white/85 p-5 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:bg-[#111827]/70 sm:p-7">
+      <div className="relative h-full rounded-[calc(1rem-1px)] bg-white/85 p-5 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:bg-[#111827]/70 sm:p-6">
         {/* Inner Subtle Spotlight Glow */}
         <div
           aria-hidden="true"
@@ -360,10 +360,10 @@ function SkillBentoCard({ category }: { category: SkillCategory }) {
           }}
         />
 
-        <div className="relative flex flex-col gap-4 sm:gap-6">
-          {/* Top Visual Row: Compact inline row on mobile, Icon + Mini-Graphic on sm+ */}
-          <div className="flex items-center justify-between gap-3 sm:items-start sm:gap-4">
-            <div className="flex min-w-0 items-center gap-3">
+        <div className="relative flex flex-col gap-4 sm:gap-5">
+          {/* Top Visual Row: Stacked title + badge on mobile (zero collision), Icon + Mini-Graphic on sm+ */}
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex min-w-0 items-start gap-3.5 sm:items-center">
               <motion.div
                 animate={{ scale: [1, 1.04, 1] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
@@ -372,16 +372,17 @@ function SkillBentoCard({ category }: { category: SkillCategory }) {
                 <CategoryIcon iconName={category.iconName} />
               </motion.div>
 
-              <h3 className="font-[var(--font-display)] text-sm font-bold leading-snug tracking-wide text-slate-900 dark:text-white sm:hidden">
-                {category.title}
-              </h3>
+              <div className="flex min-w-0 flex-col items-start gap-2 sm:hidden">
+                <h3 className="font-[var(--font-display)] text-sm font-bold leading-snug tracking-wide text-slate-900 dark:text-white">
+                  {category.title}
+                </h3>
+                {category.badgeNote && (
+                  <span className="inline-flex items-center rounded-full border border-indigo-400/40 bg-gradient-to-r from-[#2563EB] to-[#6366F1] px-3 py-1 text-[11px] font-semibold text-white shadow-[0_0_14px_rgba(99,102,241,0.35)]">
+                    {category.badgeNote}
+                  </span>
+                )}
+              </div>
             </div>
-
-            {category.badgeNote && (
-              <span className="shrink-0 rounded-full border border-indigo-400/40 bg-indigo-500/15 px-2.5 py-1 text-[10px] font-semibold text-indigo-700 dark:text-indigo-200 sm:hidden">
-                {category.badgeNote}
-              </span>
-            )}
 
             <MiniGraphic iconName={category.iconName} badgeNote={category.badgeNote} />
           </div>
@@ -394,16 +395,23 @@ function SkillBentoCard({ category }: { category: SkillCategory }) {
 
             {/* Skill Badges — Clean wrap, zero overflow */}
             <div className="flex flex-wrap gap-2 sm:mt-4">
-              {category.skills.map((skill) => (
-                <motion.span
-                  key={skill}
-                  whileHover={{ scale: 1.05 }}
-                  transition={{ duration: 0.16, ease: 'easeOut' }}
-                  className="inline-flex max-w-full cursor-default items-center rounded-full border border-slate-300/80 bg-slate-100/90 px-3 py-1.5 text-xs font-medium leading-snug text-slate-800 transition-colors hover:border-cyan-500/55 hover:bg-cyan-500/10 hover:text-cyan-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-cyan-400/55 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200 sm:px-3.5 sm:text-[13px]"
-                >
-                  {skill}
-                </motion.span>
-              ))}
+              {category.skills.map((skill) => {
+                const mobileLabel =
+                  skill === 'Machine Learning & Deep Learning (Foundational)'
+                    ? 'ML & Deep Learning (Foundational)'
+                    : skill;
+                return (
+                  <motion.span
+                    key={skill}
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.16, ease: 'easeOut' }}
+                    className="inline-flex max-w-full cursor-default items-center rounded-full border border-slate-300/80 bg-slate-100/90 px-3 py-1.5 text-xs font-medium leading-snug whitespace-nowrap text-slate-800 transition-colors hover:border-cyan-500/55 hover:bg-cyan-500/10 hover:text-cyan-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-cyan-400/55 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200 sm:px-3.5 sm:text-[13px]"
+                  >
+                    <span className="sm:hidden">{mobileLabel}</span>
+                    <span className="hidden sm:inline">{skill}</span>
+                  </motion.span>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -462,12 +470,12 @@ export function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+          className="flex flex-col items-center justify-between gap-5 text-center lg:flex-row lg:items-end lg:gap-6 lg:text-left"
         >
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white/85 px-4 py-1.5 font-[var(--font-mono)] text-xs font-medium tracking-wider text-slate-700 backdrop-blur-md dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-300">
               <span className="h-2 w-2 rounded-full bg-[#06B6D4] shadow-[0_0_8px_rgba(6,182,212,0.9)]" />
-              <span>02 // TECHNICAL STACK ]</span>
+              <span>[ 02 // TECHNICAL STACK ]</span>
             </span>
 
             <h2 className="mt-5 font-[var(--font-display)] text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
@@ -477,13 +485,13 @@ export function Skills() {
               </span>
             </h2>
 
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/85">
+            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/85 lg:mx-0">
               Practical tools and frameworks applied in full-stack development, machine learning, and cybersecurity.
             </p>
           </div>
 
           {/* Right-Aligned Status Pill */}
-          <div className="shrink-0 self-start lg:self-end">
+          <div className="shrink-0 self-center lg:self-end">
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white/85 px-4 py-1.5 font-[var(--font-mono)] text-xs font-medium text-slate-700 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-[#111827]/80 dark:text-slate-200">
               <span className="h-2 w-2 rounded-full bg-[#06B6D4] shadow-[0_0_8px_rgba(6,182,212,0.9)]" />
               <span className="sm:hidden">Updated 2026</span>
