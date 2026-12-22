@@ -269,29 +269,28 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Content & CTAs (gently fades & slides up as intro finishes) */}
+          {/* Left Column: Content & CTAs (centered on mobile, left-aligned on desktop) */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate={isIntroActive ? 'hidden' : 'visible'}
-            className="lg:col-span-7"
+            className="text-center lg:col-span-7 lg:text-left"
           >
             {/* Status Pill Badge */}
-            <motion.div variants={itemVariants} className="mb-6">
-              <span className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-slate-300/80 bg-white/85 px-4 py-1.5 text-[11px] font-semibold tracking-wider text-slate-700 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 sm:text-xs">
-                <span className="relative flex h-2.5 w-2.5 shrink-0">
+            <motion.div variants={itemVariants} className="mb-5 flex justify-center lg:mb-6 lg:justify-start">
+              <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-slate-300/80 bg-white/85 px-3.5 py-1.5 text-[10px] font-semibold tracking-wider text-slate-700 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 min-[400px]:text-[11px] sm:gap-2.5 sm:px-4 sm:text-xs">
+                <span className="relative flex h-2 w-2 shrink-0 sm:h-2.5 sm:w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.85)]" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.85)] sm:h-2.5 sm:w-2.5" />
                 </span>
-                <span className="leading-snug sm:hidden">OPEN TO AI &amp; DEV ROLES</span>
-                <span className="hidden leading-snug sm:inline">{HERO_DATA.badge}</span>
+                <span className="leading-snug">{HERO_DATA.badge}</span>
               </span>
             </motion.div>
 
             {/* Main Headline */}
             <motion.h1
               variants={itemVariants}
-              className="font-[var(--font-display)] text-5xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-6xl lg:text-[4.25rem] lg:leading-[1.05]"
+              className="font-[var(--font-display)] text-4xl font-bold tracking-tight text-slate-900 min-[400px]:text-5xl dark:text-white sm:text-6xl lg:text-[4.25rem] lg:leading-[1.05]"
             >
               {HERO_DATA.name}
             </motion.h1>
@@ -299,7 +298,7 @@ export function Hero() {
             {/* Sub-headline (Cyan-to-Indigo Gradient) */}
             <motion.p
               variants={itemVariants}
-              className="mt-4 bg-gradient-to-r from-[#0891B2] via-[#2563EB] to-[#4F46E5] bg-clip-text font-[var(--font-display)] text-lg font-semibold text-transparent dark:from-[#06B6D4] dark:via-[#38BDF8] dark:to-[#6366F1] sm:text-xl lg:text-[1.35rem]"
+              className="mt-3.5 bg-gradient-to-r from-[#0891B2] via-[#2563EB] to-[#4F46E5] bg-clip-text font-[var(--font-display)] text-base font-semibold text-transparent min-[400px]:text-lg dark:from-[#06B6D4] dark:via-[#38BDF8] dark:to-[#6366F1] sm:mt-4 sm:text-xl lg:text-[1.35rem]"
             >
               {HERO_DATA.headline}
             </motion.p>
@@ -307,7 +306,7 @@ export function Hero() {
             {/* Bio Paragraph */}
             <motion.p
               variants={itemVariants}
-              className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/90 sm:text-[1.05rem]"
+              className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-slate-600 min-[400px]:text-[15px] dark:text-slate-300/90 sm:mt-5 sm:text-[1.05rem] lg:mx-0"
             >
               {HERO_DATA.subheadline}
             </motion.p>
@@ -340,7 +339,7 @@ export function Hero() {
               </a>
 
               {/* Social Glass Icon Buttons */}
-              <div className="flex items-center justify-center gap-2.5 pt-1 sm:justify-start sm:pt-0">
+              <div className="flex items-center justify-center gap-2.5 pt-1 lg:justify-start lg:pt-0">
                 <a
                   href={HERO_DATA.linkedinUrl}
                   target="_blank"
