@@ -23,24 +23,56 @@ export function Footer() {
           </p>
         </div>
 
-        {/* Center: Smooth-Scroll Links */}
-        <nav
-          aria-label="Footer navigation"
-          className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-x-5"
-        >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(link.id);
-              }}
-              className="text-xs font-medium text-slate-600 transition-colors hover:text-cyan-600 dark:text-slate-300/90 dark:hover:text-cyan-300 sm:text-sm"
-            >
-              {link.label}
-            </a>
-          ))}
+        {/* Center: Smooth-Scroll Links (2 centered rows on mobile, single row on desktop) */}
+        <nav aria-label="Footer navigation" className="w-full lg:w-auto">
+          <div className="flex flex-col items-center gap-2 lg:hidden">
+            <div className="flex items-center justify-center gap-x-4">
+              {NAV_LINKS.slice(0, 4).map((link) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(link.id);
+                  }}
+                  className="text-xs font-medium whitespace-nowrap text-slate-600 transition-colors hover:text-cyan-600 dark:text-slate-300/90 dark:hover:text-cyan-300 sm:text-sm"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+            <div className="flex items-center justify-center gap-x-4">
+              {NAV_LINKS.slice(4).map((link) => (
+                <a
+                  key={link.id}
+                  href={`#${link.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(link.id);
+                  }}
+                  className="text-xs font-medium whitespace-nowrap text-slate-600 transition-colors hover:text-cyan-600 dark:text-slate-300/90 dark:hover:text-cyan-300 sm:text-sm"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="hidden items-center gap-x-5 lg:flex">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(link.id);
+                }}
+                className="text-sm font-medium whitespace-nowrap text-slate-600 transition-colors hover:text-cyan-600 dark:text-slate-300/90 dark:hover:text-cyan-300"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
         </nav>
 
         {/* Right: Glass Icon Buttons + Scroll-to-Top */}

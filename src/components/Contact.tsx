@@ -170,12 +170,12 @@ export function Contact({ onShowToast }: ContactProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+          className="flex flex-col items-center justify-between gap-5 text-center lg:flex-row lg:items-end lg:gap-6 lg:text-left"
         >
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white/85 px-4 py-1.5 font-[var(--font-mono)] text-xs font-medium tracking-wider text-slate-700 backdrop-blur-md dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-300">
               <span className="h-2 w-2 rounded-full bg-[#06B6D4] shadow-[0_0_8px_rgba(6,182,212,0.9)]" />
-              <span>06 // GET IN TOUCH</span>
+              <span>[ 06 // GET IN TOUCH ]</span>
             </span>
 
             <h2 className="mt-5 font-[var(--font-display)] text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.95rem] lg:leading-tight">
@@ -185,19 +185,20 @@ export function Contact({ onShowToast }: ContactProps) {
               </span>
             </h2>
 
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/85">
+            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/85 lg:mx-0">
               Available for AI, Software Development, and Cybersecurity Internships or Trainee Roles.
             </p>
           </div>
 
-          {/* Right-Aligned Status Pill with Pulsing Emerald Dot */}
-          <div className="shrink-0 self-start lg:self-end">
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-slate-300/80 bg-white/85 px-4 py-2 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-[#111827]/80 dark:text-slate-200">
+          {/* Right-Aligned Status Pill with Pulsing Emerald Dot (single-line on mobile) */}
+          <div className="shrink-0 self-center lg:self-end">
+            <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-300/80 bg-white/85 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-[#111827]/80 dark:text-slate-200 sm:gap-2.5 sm:px-4 sm:py-2">
               <span className="relative flex h-2.5 w-2.5 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
               </span>
-              <span>Available for Opportunities &bull; Full-time &amp; Remote</span>
+              <span className="sm:hidden">Available &bull; Full-time &amp; Remote</span>
+              <span className="hidden sm:inline">Available for Opportunities &bull; Full-time &amp; Remote</span>
             </span>
           </div>
         </motion.div>
@@ -237,13 +238,13 @@ export function Contact({ onShowToast }: ContactProps) {
                 </div>
 
                 <div className="mt-6 space-y-4">
-                  {/* Email Row + One-Click Copy */}
-                  <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-slate-50/90 px-4 py-3.5 dark:border-white/10 dark:bg-[#0B0F19]/65">
-                    <div className="flex min-w-0 items-center gap-3">
-                      <Mail className="h-5 w-5 shrink-0 text-[#06B6D4]" />
+                  {/* Email Row + One-Click Copy (Zero truncation on mobile) */}
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-slate-50/90 px-3.5 py-3 dark:border-white/10 dark:bg-[#0B0F19]/65 sm:px-4 sm:py-3.5">
+                    <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+                      <Mail className="h-4 w-4 shrink-0 text-[#06B6D4] sm:h-5 sm:w-5" />
                       <a
                         href={`mailto:${HERO_DATA.email}`}
-                        className="truncate text-sm font-medium text-slate-900 hover:text-cyan-600 dark:text-slate-100 dark:hover:text-cyan-300 sm:text-[15px]"
+                        className="break-all text-xs font-medium text-slate-800 hover:text-cyan-600 dark:text-slate-200 dark:hover:text-cyan-300 sm:text-sm"
                       >
                         {HERO_DATA.email}
                       </a>
@@ -253,7 +254,7 @@ export function Contact({ onShowToast }: ContactProps) {
                       whileTap={{ scale: 0.95 }}
                       onClick={() => handleCopy(HERO_DATA.email, 'email', 'Email')}
                       aria-label="Copy email address"
-                      className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300"
+                      className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-cyan-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300 sm:min-h-[38px] sm:px-3"
                     >
                       {copiedField === 'email' ? (
                         <>
@@ -450,7 +451,7 @@ export function Contact({ onShowToast }: ContactProps) {
                     value={form.message}
                     onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))}
                     placeholder="Type your message here..."
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-cyan-500/30 dark:border-white/12 dark:bg-[#0B0F19]/75 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#06B6D4]"
+                    className="mt-1.5 min-h-[110px] w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-[#06B6D4] focus:outline-none focus:ring-2 focus:ring-cyan-500/30 dark:border-white/12 dark:bg-[#0B0F19]/75 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-[#06B6D4]"
                   />
                 </div>
 
