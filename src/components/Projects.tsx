@@ -207,11 +207,13 @@ function ProjectCard({
       whileHover={{ y: -6 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group relative flex h-full flex-col rounded-2xl p-[1px]"
+      className={`group relative flex h-full flex-col rounded-2xl p-[1px] ${
+        project.awardRibbon ? 'mt-4 md:mt-0' : ''
+      }`}
     >
       {/* Floating Top Glowing Award Ribbon (QR Restaurant SaaS) */}
       {project.awardRibbon && (
-        <div className="pointer-events-none absolute -top-3.5 left-1/2 z-20 -translate-x-1/2">
+        <div className="pointer-events-none absolute -top-4 left-1/2 z-20 -translate-x-1/2">
           <motion.span
             animate={{
               boxShadow: [
@@ -251,7 +253,7 @@ function ProjectCard({
       />
 
       {/* Frosted Dark Glass Card Surface */}
-      <div className="relative flex h-full flex-col rounded-[calc(1rem-1px)] bg-white/90 p-5 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:bg-[#111827]/70 sm:p-5">
+      <div className="relative flex h-full flex-col rounded-[calc(1rem-1px)] bg-white/90 p-5 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:bg-[#111827]/70 sm:p-6">
         {/* 16:9 Project Mockup Container */}
         <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-slate-200/80 bg-[#0B1224] dark:border-white/10">
           <ProjectPreviewMedia project={project} hoverZoom />
@@ -290,11 +292,11 @@ function ProjectCard({
 
         {/* Action Row — Strictly Uniform Bottom Alignment */}
         <div className="mt-auto pt-5">
-          <div className="grid grid-cols-2 items-center gap-3 border-t border-slate-200/80 pt-4 dark:border-white/10 sm:flex sm:flex-nowrap sm:justify-between">
+          <div className="grid grid-cols-2 items-center gap-3 border-t border-slate-200/80 pt-4 dark:border-white/10">
             <button
               type="button"
               onClick={() => onSelect(project)}
-              className="group/btn inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#06B6D4] to-[#0891B2] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_0_20px_rgba(6,182,212,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(6,182,212,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:px-4 sm:text-sm"
+              className="group/btn inline-flex min-h-[42px] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-gradient-to-r from-[#06B6D4] via-[#3B82F6] to-[#6366F1] px-3.5 py-2 text-xs font-semibold text-white shadow-[0_0_20px_rgba(6,182,212,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_0_28px_rgba(6,182,212,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:px-4 sm:text-sm"
             >
               <span>{project.ctaLabel}</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
@@ -304,7 +306,7 @@ function ProjectCard({
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-300/80 bg-slate-100/80 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-white sm:justify-start sm:border-transparent sm:bg-transparent sm:px-2.5 sm:text-sm sm:dark:border-transparent sm:dark:bg-transparent"
+              className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-slate-300/80 bg-slate-100/80 px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-cyan-500/50 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-white sm:px-4 sm:text-sm"
             >
               <GitHubIcon className="h-4 w-4 shrink-0" />
               <span>GitHub</span>
@@ -372,12 +374,12 @@ export function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+          className="flex flex-col items-center justify-between gap-6 text-center lg:flex-row lg:items-end lg:text-left"
         >
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-300/80 bg-white/85 px-4 py-1.5 font-[var(--font-mono)] text-xs font-medium tracking-wider text-slate-700 backdrop-blur-md dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-300">
               <span className="h-2 w-2 rounded-full bg-[#06B6D4] shadow-[0_0_8px_rgba(6,182,212,0.9)]" />
-              <span>03 // PORTFOLIO PROJECTS</span>
+              <span>[ 03 // PORTFOLIO PROJECTS ]</span>
             </span>
 
             <h2 className="mt-5 font-[var(--font-display)] text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
@@ -387,16 +389,16 @@ export function Projects() {
               </span>
             </h2>
 
-            <p className="mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/85">
+            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300/85 lg:mx-0">
               Production-ready web applications, AI models, and multi-tenant SaaS solutions developed during my BS AI journey.
             </p>
           </div>
 
-          {/* Right-Aligned Interactive Filter Pills */}
+          {/* Right-Aligned Interactive Filter Pills (centered single row on mobile) */}
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex flex-nowrap items-center gap-1 overflow-x-auto rounded-xl border border-slate-300/80 bg-white/80 p-1 backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden dark:border-white/15 dark:bg-[#111827]/75 lg:shrink-0"
+            className="mx-auto flex flex-nowrap items-center justify-center gap-2 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:mx-0 lg:shrink-0 lg:gap-1 lg:rounded-xl lg:border lg:border-slate-300/80 lg:bg-white/80 lg:p-1 lg:backdrop-blur-md lg:dark:border-white/15 lg:dark:bg-[#111827]/75"
           >
             {PROJECT_FILTERS.map((filter) => {
               const isActive = activeFilter === filter;
@@ -415,17 +417,17 @@ export function Projects() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(filter)}
-                  className={`relative min-h-[38px] shrink-0 flex-1 rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 sm:flex-none sm:px-3 sm:text-[13px] ${
+                  className={`relative min-h-[38px] shrink-0 rounded-full border px-4 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 lg:rounded-lg lg:border-transparent lg:px-3 lg:text-[13px] ${
                     isActive
-                      ? 'text-slate-900 dark:text-white'
-                      : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
+                      ? 'border-cyan-500/40 text-cyan-800 dark:border-cyan-400/40 dark:text-white'
+                      : 'border-slate-300/80 bg-white/80 text-slate-600 hover:text-slate-900 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white lg:bg-transparent lg:dark:bg-transparent'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="activeProjectFilterPill"
                       transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-lg border border-cyan-500/35 bg-cyan-500/15 dark:border-white/15 dark:bg-white/15"
+                      className="absolute inset-0 -z-10 rounded-full bg-cyan-500/15 lg:rounded-lg lg:border lg:border-cyan-500/35 lg:dark:border-white/15 lg:dark:bg-white/15"
                     />
                   )}
                   <span className="whitespace-nowrap sm:hidden">{mobileLabel}</span>
@@ -436,10 +438,10 @@ export function Projects() {
           </div>
         </motion.div>
 
-        {/* 3-Column Responsive Grid */}
+        {/* 3-Column Responsive Grid (generous gap-12 on mobile for award ribbon breathing room) */}
         <motion.div
           layout
-          className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-7"
+          className="mt-10 grid grid-cols-1 gap-12 md:grid-cols-2 md:gap-7 lg:mt-12 lg:grid-cols-3 lg:gap-7"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
